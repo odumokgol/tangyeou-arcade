@@ -1,0 +1,10 @@
+{
+  "name": "탕여우 도장깨기! — 끼뚱탕 팬트리 대작전",
+  "short_name": "탕여우 도장깨기",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#05070e",
+  "theme_color": "#111622",
+  "icons": []
+}
