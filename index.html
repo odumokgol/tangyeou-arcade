@@ -259,13 +259,18 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: safe center;
       padding: 14px;
       background: radial-gradient(circle at 50% 35%, rgba(20, 32, 54, 0.9), rgba(5, 8, 16, 0.94));
       z-index: 10;
       text-align: center;
       gap: 10px;
       overflow-y: auto;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
+    }
+    .overlay a, .overlay button, .cover-overlay a, .cover-overlay button {
+      touch-action: manipulation;
     }
     .overlay.hidden {
       display: none;
@@ -415,6 +420,7 @@
       flex-direction: column;
       align-items: center;
       gap: 8px;
+      margin: auto 0;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
     }
     .clear-card img {
@@ -585,7 +591,8 @@
     /* Full-bleed Illustrated Cover / Opening Page */
     body.cover-mode .hud,
     body.cover-mode .sub-hud,
-    body.cover-mode .controls-bar {
+    body.cover-mode .controls-bar,
+    body.modal-ui .controls-bar {
       display: none;
     }
     body.cover-mode .stage-wrap {
@@ -758,22 +765,23 @@
 
     .cover-sub-btns {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
       width: 100%;
     }
     .cover-mini-btn {
       min-height: 42px;
-      padding: 8px 10px;
+      padding: 8px 6px;
       border-radius: 12px;
       border: 1.5px solid rgba(123, 240, 255, 0.48);
       background: rgba(12, 20, 36, 0.82);
       color: #fff4e4;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
+      white-space: nowrap;
     }
     .cover-mini-btn:active { transform: scale(0.95); }
 
@@ -895,6 +903,371 @@
       color: #b2f2bb;
       border-color: rgba(94, 218, 128, 0.45);
     }
+
+    /* v1.6 High-Score Name Entry, Ranking Board, Developer Info & Instagram */
+    .rank-entry-box {
+      width: 100%;
+      background: rgba(8, 13, 24, 0.78);
+      border: 1.5px solid rgba(59, 211, 230, 0.42);
+      border-radius: 12px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+    }
+    .rank-entry-box[hidden] { display: none; }
+    .rank-entry-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .rank-entry-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #bfe9ff;
+    }
+    .rank-preview-badge {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--gold);
+      background: rgba(255, 212, 82, 0.14);
+      border: 1px solid rgba(255, 212, 82, 0.45);
+      border-radius: 99px;
+      padding: 2px 8px;
+      white-space: nowrap;
+    }
+    .rank-name-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(255, 143, 184, 0.65);
+      background: #0c1424;
+      color: var(--cream);
+      font: inherit;
+      font-size: max(16px, 1rem);
+      font-weight: 800;
+      user-select: text;
+      -webkit-user-select: text;
+      -webkit-touch-callout: default;
+      touch-action: manipulation;
+    }
+    .rank-name-input::placeholder {
+      color: rgba(157, 176, 204, 0.65);
+      font-weight: 600;
+    }
+    .rank-name-input:focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 1px;
+      border-color: var(--cyan);
+    }
+    .rank-name-input[aria-invalid="true"] {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 2px rgba(255, 107, 107, 0.25);
+    }
+    @media (pointer: coarse) {
+      .rank-name-input { min-height: 50px; }
+    }
+    .rank-quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .rank-chip {
+      padding: 4px 9px;
+      min-height: 30px;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(26, 38, 62, 0.9);
+      color: #dce9fa;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .rank-chip:active { transform: scale(0.95); }
+    .rank-form-hint {
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffb3c6;
+      min-height: 15px;
+      line-height: 1.25;
+    }
+
+    .clear-card.is-compact {
+      max-width: 334px;
+      padding: 12px 14px;
+      gap: 6px;
+    }
+    .clear-card.is-compact #resultImg {
+      width: 62px;
+      height: 84px;
+    }
+
+    .rank-card {
+      max-width: 348px;
+      padding: 13px 14px;
+      gap: 8px;
+    }
+    .rank-table-wrap {
+      width: 100%;
+      max-height: 230px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
+      border-radius: 11px;
+      border: 1px solid rgba(59, 211, 230, 0.28);
+      background: rgba(7, 11, 20, 0.85);
+      container-type: inline-size;
+    }
+    .rank-table-wrap:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+    table.rank-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      text-align: left;
+    }
+    table.rank-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #131f35;
+      color: var(--text-dim);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 6px 6px;
+      border-bottom: 1px solid rgba(59, 211, 230, 0.25);
+      white-space: nowrap;
+    }
+    table.rank-table tbody td,
+    table.rank-table tbody th {
+      padding: 6px 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      vertical-align: middle;
+    }
+    table.rank-table tbody th {
+      font-weight: 900;
+      color: #dce9fa;
+      white-space: nowrap;
+      width: 44px;
+    }
+    table.rank-table tbody tr.rank-row.is-current {
+      background: linear-gradient(90deg, rgba(255, 212, 82, 0.22), rgba(255, 143, 184, 0.18));
+    }
+    table.rank-table tbody tr.rank-row.is-current th {
+      box-shadow: inset 3px 0 0 var(--gold);
+      color: var(--gold);
+    }
+    .rank-player-cell {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .rank-player-cell img {
+      width: 18px;
+      height: 24px;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: none;
+    }
+    .rank-name-txt {
+      font-weight: 800;
+      color: var(--cream);
+      max-width: 112px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .rank-new-pill {
+      font-size: 9px;
+      font-weight: 900;
+      color: #2b131e;
+      background: var(--gold);
+      border-radius: 99px;
+      padding: 1px 5px;
+      flex-shrink: 0;
+    }
+    .rank-stage-cell {
+      font-size: 11px;
+      font-weight: 700;
+      color: #9edcf0;
+      white-space: nowrap;
+    }
+    .rank-score-cell {
+      text-align: right;
+      font-weight: 900;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .rank-empty-cell {
+      text-align: center;
+      padding: 20px 10px !important;
+      color: var(--text-dim);
+      font-weight: 700;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .cover-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+    .ig-pill-link,
+    .info-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 34px;
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      white-space: nowrap;
+    }
+    .ig-pill-link {
+      background: linear-gradient(135deg, rgba(240,148,51,0.28), rgba(220,39,67,0.3), rgba(188,24,136,0.3));
+      border: 1.5px solid rgba(255, 143, 184, 0.72);
+      color: #fff4e4;
+    }
+    .info-pill-btn {
+      background: rgba(12, 20, 36, 0.78);
+      border: 1.5px solid rgba(157, 176, 204, 0.48);
+      color: #dce9fa;
+    }
+    .ig-pill-link:active, .info-pill-btn:active, .ig-btn:active, .info-link-btn:active {
+      transform: scale(0.95);
+    }
+
+    .modal-brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      flex-wrap: wrap;
+      padding-top: 2px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .ig-btn {
+      background: linear-gradient(135deg, rgba(240,148,51,0.22), rgba(220,39,67,0.24), rgba(188,24,136,0.24));
+      border: 1.5px solid rgba(255, 143, 184, 0.65);
+      color: #fff4e4;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      border-radius: 11px;
+      min-height: 38px;
+      padding: 6px 11px;
+      flex: 1 1 auto;
+    }
+    .info-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 38px;
+      padding: 6px 10px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(59, 211, 230, 0.42);
+      background: rgba(14, 24, 42, 0.9);
+      color: #bfe9ff;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .info-plush-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 10px;
+      padding: 2px 0;
+    }
+    .info-plush-row img {
+      width: 48px;
+      height: 66px;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
+    }
+    .info-dl {
+      width: 100%;
+      margin: 0;
+      background: rgba(8, 13, 24, 0.78);
+      border: 1px solid rgba(59, 211, 230, 0.28);
+      border-radius: 12px;
+      padding: 8px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+      font-size: 11.5px;
+    }
+    .info-dl > div {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding-bottom: 5px;
+    }
+    .info-dl > div:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .info-dl dt {
+      color: var(--text-dim);
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .info-dl dd {
+      margin: 0;
+      color: var(--cream);
+      font-weight: 800;
+      text-align: right;
+      word-break: keep-all;
+    }
+    .gh-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 36px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(157, 176, 204, 0.35);
+      background: rgba(14, 22, 38, 0.75);
+      color: #c7d8ef;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .gh-link:focus-visible, .ig-btn:focus-visible, .ig-pill-link:focus-visible,
+    .info-pill-btn:focus-visible, .info-link-btn:focus-visible,
+    .rank-chip:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
   </style>
 </head>
 <body class="cover-mode" oncontextmenu="return false;">
@@ -973,10 +1346,15 @@
             <small>PRESS START</small>
           </button>
           <div class="cover-sub-btns">
-            <button id="btnCoverChars" class="cover-mini-btn" type="button">👥 캐릭터 선택</button>
-            <button id="btnCoverBonus" class="cover-mini-btn" type="button">🍳 보너스 요리</button>
+            <button id="btnCoverChars" class="cover-mini-btn" type="button">👥 캐릭터</button>
+            <button id="btnCoverRank" class="cover-mini-btn" type="button">🏆 순위표</button>
+            <button id="btnCoverBonus" class="cover-mini-btn" type="button">🍳 보너스</button>
           </div>
-          <span class="cover-credit">@kkittungtang · v1.5</span>
+          <div class="cover-meta-row">
+            <a id="linkCoverInstagram" class="ig-pill-link" href="https://www.instagram.com/kkittungtang/" target="_blank" rel="noopener noreferrer" aria-label="끼뚱탕 공식 인스타그램 @kkittungtang 새 창 열기">📸 @kkittungtang</a>
+            <button id="btnCoverInfo" class="info-pill-btn" type="button">ℹ️ 개발자 정보</button>
+          </div>
+          <span class="cover-credit">@kkittungtang · KKITTUNGTANG STUDIO · v1.6</span>
         </div>
       </section>
 
@@ -1012,6 +1390,10 @@
           <button id="btnStart" class="primary-btn" type="button" style="flex:1;">도장깨기 시작! 🍒</button>
         </div>
         <button id="btnBonusTitle" class="secondary-btn" type="button" style="width:100%; max-width:260px;">🍳 보너스: 탕여우의 작은 식당</button>
+        <div style="display:flex; gap:6px; width:100%; max-width:260px;">
+          <button id="btnStartRank" class="secondary-btn" type="button" style="flex:1; font-size:12px; padding:7px 8px;">🏆 순위표</button>
+          <button id="btnStartInfo" class="secondary-btn" type="button" style="flex:1; font-size:12px; padding:7px 8px;">ℹ️ 개발자 · 인스타</button>
+        </div>
 
         <div class="mini-legend">
           <span>🍒 체리/🍇 포도 수집</span>
@@ -1063,9 +1445,9 @@
         </div>
       </section>
 
-      <!-- Stage Clear / Game Over / Pause Overlay -->
+      <!-- Stage Clear / Game Over / Victory Overlay -->
       <section id="overlayResult" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
-        <div class="clear-card">
+        <div id="resultCard" class="clear-card">
           <div id="resultStamp" class="stamp-big">
             <span>도장 쾅</span>
             <span id="resultStampNum" style="font-size:15px;">1/5</span>
@@ -1078,11 +1460,97 @@
             <div class="r-box"><div class="k">BEST</div><div id="resBest" class="v">0</div></div>
             <div class="r-box"><div class="k">STAMPS</div><div id="resStamps" class="v">0/5</div></div>
           </div>
+
+          <form id="rankForm" class="rank-entry-box" aria-labelledby="playerNameLabel" novalidate hidden>
+            <div class="rank-entry-head">
+              <label id="playerNameLabel" for="playerNameInput" class="rank-entry-label">플레이어 이름 등록</label>
+              <span id="rankPreviewBadge" class="rank-preview-badge">예상 1위!</span>
+            </div>
+            <input id="playerNameInput" class="rank-name-input" name="playerName" type="text" maxlength="10" autocomplete="nickname" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" aria-describedby="rankFormHint" placeholder="닉네임 입력 (최대 10자)" />
+            <div class="rank-quick-chips" aria-label="추천 닉네임">
+              <button class="rank-chip" type="button" data-nick="탕여우팬">탕여우팬</button>
+              <button class="rank-chip" type="button" data-nick="끼여우팬">끼여우팬</button>
+              <button class="rank-chip" type="button" data-nick="뚱따팬">뚱따팬</button>
+            </div>
+            <div id="rankFormHint" class="rank-form-hint" role="status" aria-live="polite"></div>
+            <button id="btnSaveRank" class="primary-btn" type="submit" style="max-width:none;">🏆 스코어 순위 기록하기</button>
+          </form>
+
           <button id="btnResultPrimary" class="primary-btn" type="button">다음 스테이지 →</button>
-          <div style="display:flex; gap:6px; width:100%; justify-content:center; flex-wrap:wrap;">
-            <button id="btnShareCard" class="secondary-btn" type="button" style="flex:1; border-color:#ff8fb8; color:#ffd7e7;">📸 결과 카드 저장</button>
-            <button id="btnResultSecondary" class="secondary-btn" type="button" style="flex:1;">캐릭터 바꾸기</button>
+          <div id="resultSecondaryRow" style="display:flex; gap:6px; width:100%; justify-content:center; flex-wrap:wrap;">
+            <button id="btnShareCard" class="secondary-btn" type="button" style="flex:1; border-color:#ff8fb8; color:#ffd7e7; font-size:12px; padding:8px 8px;">📸 결과 카드 저장</button>
+            <button id="btnResultSecondary" class="secondary-btn" type="button" style="flex:1; font-size:12px; padding:8px 8px;">캐릭터 바꾸기</button>
           </div>
+          <div id="resultBrandBar" class="modal-brand-bar" style="display:none;">
+            <a class="ig-btn" href="https://www.instagram.com/kkittungtang/" target="_blank" rel="noopener noreferrer">📸 끼뚱탕 인스타 @kkittungtang ↗</a>
+            <button id="btnResultInfo" class="info-link-btn" type="button">ℹ️ 개발자</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Score Ranking Leaderboard Overlay -->
+      <section id="overlayRanking" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="rankingTitle">
+        <div class="clear-card rank-card">
+          <span class="badge-title">HALL OF FAME · HIGH SCORES</span>
+          <h2 id="rankingTitle" style="margin:0; font-size:21px; font-weight:900; color:#fff4e4;">🏆 팬트리 도장깨기 순위표</h2>
+          <p id="rankingSub" class="game-subtitle" style="font-size:11.5px;">기록을 확인하고 새 게임을 시작해 보세요!</p>
+
+          <div id="rankTableRegion" class="rank-table-wrap" tabindex="0" role="region" aria-labelledby="rankingTitle">
+            <table class="rank-table">
+              <thead>
+                <tr>
+                  <th scope="col">순위</th>
+                  <th scope="col">플레이어</th>
+                  <th scope="col">단계</th>
+                  <th scope="col" style="text-align:right;">스코어</th>
+                </tr>
+              </thead>
+              <tbody id="rankTableBody"></tbody>
+            </table>
+          </div>
+          <div id="rankMySummary" class="comic-quote" style="width:100%; font-size:11.5px; display:none;"></div>
+
+          <button id="btnRankNewGame" class="primary-btn" type="button" style="max-width:none;">🍒 새 게임 시작하기!</button>
+          <div style="display:flex; gap:6px; width:100%; justify-content:center;">
+            <button id="btnRankPickChar" class="secondary-btn" type="button" style="flex:1; padding:8px 8px; font-size:12px;">👥 캐릭터 바꿔서 시작</button>
+            <button id="btnRankHome" class="secondary-btn" type="button" style="flex:1; padding:8px 8px; font-size:12px;">🏠 표지 화면으로</button>
+          </div>
+          <button id="btnRankShare" class="secondary-btn" type="button" style="width:100%; border-color:#ff8fb8; color:#ffd7e7; display:none; justify-content:center;">📸 내 기록 카드 PNG 저장</button>
+
+          <div class="modal-brand-bar">
+            <a class="ig-btn" href="https://www.instagram.com/kkittungtang/" target="_blank" rel="noopener noreferrer">📸 끼뚱탕 인스타 @kkittungtang ↗</a>
+            <button id="btnRankInfo" class="info-link-btn" type="button">ℹ️ 개발자 정보</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Developer Info & Brand Credits Overlay -->
+      <section id="overlayInfo" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+        <div class="clear-card info-card" style="max-width:344px; border-color:var(--cyan);">
+          <span class="badge-title">DEVELOPER &amp; BRAND INFO</span>
+          <h2 id="infoTitle" style="margin:0; font-size:20px; font-weight:900; color:#fff4e4;">끼뚱탕 스튜디오 · 게임 정보</h2>
+          <div class="info-plush-row" aria-hidden="true">
+            <img id="infoImgTang" alt="" />
+            <img id="infoImgKki" alt="" />
+            <img id="infoImgTtung" alt="" />
+          </div>
+          <p class="game-subtitle" style="font-size:11.5px;">
+            작고 포근한 세 여우(<b>끼여우 · 뚱따 · 탕여우</b>)의 일상을 이야기·디자인·디지털 콘텐츠로 확장하는 캐릭터 IP 브랜드입니다.
+          </p>
+          <dl class="info-dl">
+            <div><dt>개발 · 제작</dt><dd>끼뚱탕 스튜디오 (KKITTUNGTANG STUDIO)</dd></div>
+            <div><dt>오리지널 IP</dt><dd>끼뚱탕 — 끼여우 · 뚱따 · 탕여우</dd></div>
+            <div><dt>게임 버전</dt><dd>탕여우 도장깨기! v1.6 (HTML5 Canvas · Web Audio)</dd></div>
+            <div><dt>공식 인스타</dt><dd>@kkittungtang</dd></div>
+          </dl>
+          <a class="ig-btn" style="width:100%; min-height:46px; font-size:13px;" href="https://www.instagram.com/kkittungtang/" target="_blank" rel="noopener noreferrer">
+            📸 끼뚱탕 인스타그램 바로가기 (@kkittungtang) ↗
+          </a>
+          <a class="gh-link" href="https://github.com/odumokgol/tangyeou-arcade" target="_blank" rel="noopener noreferrer">
+            💻 오픈소스 저장소 (GitHub · odumokgol/tangyeou-arcade) ↗
+          </a>
+          <small style="font-size:10.5px; color:var(--text-dim);">© 2026 KKITTUNGTANG STUDIO. All rights reserved.</small>
+          <button id="btnInfoClose" class="secondary-btn" type="button" style="width:100%;">돌아가기</button>
         </div>
       </section>
 
@@ -1093,6 +1561,10 @@
           <p class="game-subtitle" style="margin:2px 0;">간식은 도망가지 않아요. 준비되면 계속!</p>
           <button id="btnResume" class="primary-btn" type="button">계속하기 ▶</button>
           <button id="btnPauseHome" class="secondary-btn" type="button">처음 화면으로</button>
+          <div class="modal-brand-bar" style="margin-top:4px;">
+            <a class="ig-btn" href="https://www.instagram.com/kkittungtang/" target="_blank" rel="noopener noreferrer">📸 @kkittungtang ↗</a>
+            <button id="btnPauseInfo" class="info-link-btn" type="button">ℹ️ 개발자 정보</button>
+          </div>
         </div>
       </section>
     </main>
@@ -1353,10 +1825,13 @@
       img.src = src;
       images[k] = img;
     }
-    // Set selector thumbs immediately
+    // Set selector & developer-info thumbs immediately
     document.getElementById('selTangyeou').src = SPRITES_DATA.tangyeou_front;
     document.getElementById('selKkiyeou').src = SPRITES_DATA.kkiyeou_front;
     document.getElementById('selTtungtta').src = SPRITES_DATA.ttungtta_front;
+    document.getElementById('infoImgTang').src = SPRITES_DATA.tangyeou_front;
+    document.getElementById('infoImgKki').src = SPRITES_DATA.kkiyeou_front;
+    document.getElementById('infoImgTtung').src = SPRITES_DATA.ttungtta_front;
 
     // ---------------------------------------------------------
     // 4. Stage Blueprints (5 Handcrafted Pantry Stages!)
@@ -1656,30 +2131,69 @@
     // ---------------------------------------------------------
     // 5. Game State & Persistent Save (safe try/catch)
     // ---------------------------------------------------------
+    function compareRankEntries(a, b) {
+      if ((b.score || 0) !== (a.score || 0)) return (b.score || 0) - (a.score || 0);
+      if (Number(!!b.cleared) !== Number(!!a.cleared)) return Number(!!b.cleared) - Number(!!a.cleared);
+      if ((b.stage || 1) !== (a.stage || 1)) return (b.stage || 1) - (a.stage || 1);
+      return (b.ts || 0) - (a.ts || 0);
+    }
+    function sanitizeRankings(list) {
+      if (!Array.isArray(list)) return [];
+      const out = [];
+      for (const r of list) {
+        if (!r || typeof r !== 'object') continue;
+        const name = String(r.name || '').replace(/\s+/g, ' ').trim().slice(0, 10);
+        if (!name) continue;
+        const score = Math.max(0, Math.floor(Number(r.score) || 0));
+        const charId = CHARACTERS[r.charId] ? r.charId : 'tangyeou';
+        const stage = Math.max(1, Math.min(5, Math.floor(Number(r.stage) || 1)));
+        const stamps = Math.max(0, Math.min(5, Math.floor(Number(r.stamps) || 0)));
+        out.push({
+          id: typeof r.id === 'string' && r.id ? r.id : `legacy-${out.length}-${score}`,
+          name,
+          score,
+          charId,
+          stage,
+          cleared: !!r.cleared,
+          stamps,
+          ts: Number(r.ts) || 0
+        });
+      }
+      return out.sort(compareRankEntries).slice(0, 20);
+    }
     function loadSave() {
       try {
         const raw = localStorage.getItem('kkitungtang_arcade_v1');
         if (raw) return JSON.parse(raw);
       } catch (e) {}
-      return { bestScore: 0, stamps: [false, false, false, false, false] };
+      return { bestScore: 0, stamps: [false, false, false, false, false], lastPlayerName: '', rankings: [] };
     }
     function writeSave() {
       try {
         localStorage.setItem('kkitungtang_arcade_v1', JSON.stringify({
           bestScore: state.bestScore,
-          stamps: state.stamps
+          stamps: state.stamps,
+          lastPlayerName: state.lastPlayerName,
+          rankings: state.rankings.slice(0, 20)
         }));
       } catch (e) {}
     }
 
     const saved = loadSave();
+    const initialRankings = sanitizeRankings(saved.rankings);
     const state = {
-      mode: 'title', // 'title' | 'playing' | 'paused' | 'stageClear' | 'gameOver' | 'victory'
+      mode: 'title', // 'title' | 'playing' | 'paused' | 'stageClear' | 'gameOver' | 'victory' | 'ranking' | 'info' | 'bonus'
       charId: 'tangyeou',
       stageIdx: 0,
       score: 0,
-      bestScore: saved.bestScore || 0,
+      bestScore: Math.max(Number(saved.bestScore) || 0, initialRankings[0] ? initialRankings[0].score : 0),
       stamps: Array.isArray(saved.stamps) && saved.stamps.length === 5 ? saved.stamps : [false, false, false, false, false],
+      rankings: initialRankings,
+      lastPlayerName: typeof saved.lastPlayerName === 'string' ? saved.lastPlayerName.replace(/\s+/g, ' ').trim().slice(0, 10) : '',
+      lastRecordedId: null,
+      runRecorded: false,
+      lastEndKind: 'gameOver',
+      infoReturnTo: 'cover',
       lives: 3,
       combo: 0,
       comboTimer: 0,
@@ -1759,7 +2273,23 @@
     const overlayCover = document.getElementById('overlayCover');
     const overlayStart = document.getElementById('overlayStart');
     const overlayResult = document.getElementById('overlayResult');
+    const overlayRanking = document.getElementById('overlayRanking');
+    const overlayInfo = document.getElementById('overlayInfo');
     const overlayPause = document.getElementById('overlayPause');
+    const resultCard = document.getElementById('resultCard');
+    const resultBrandBar = document.getElementById('resultBrandBar');
+    const rankForm = document.getElementById('rankForm');
+    const playerNameInput = document.getElementById('playerNameInput');
+    const rankPreviewBadge = document.getElementById('rankPreviewBadge');
+    const rankFormHint = document.getElementById('rankFormHint');
+    const rankingSub = document.getElementById('rankingSub');
+    const rankTableBody = document.getElementById('rankTableBody');
+    const rankMySummary = document.getElementById('rankMySummary');
+    const btnRankShare = document.getElementById('btnRankShare');
+
+    function setModalUi(active) {
+      document.body.classList.toggle('modal-ui', !!active);
+    }
 
     function updateHud() {
       const earnedStamps = state.stamps.filter(Boolean).length;
@@ -1839,6 +2369,8 @@
       state.feverTimer = 0;
       state.gauge = 0;
       state.chubbyTimer = 0;
+      state.runRecorded = false;
+      state.lastRecordedId = null;
       startStage(0);
     }
 
@@ -1859,9 +2391,12 @@
       state.mode = 'playing';
 
       document.body.classList.remove('cover-mode');
+      setModalUi(false);
       overlayCover.classList.add('hidden');
       overlayStart.classList.add('hidden');
       overlayResult.classList.add('hidden');
+      overlayRanking.classList.add('hidden');
+      overlayInfo.classList.add('hidden');
       overlayPause.classList.add('hidden');
       updateHud();
       AudioSys.startBgm();
@@ -1871,6 +2406,7 @@
 
     function showResult(kind) {
       AudioSys.stopBgm();
+      state.lastEndKind = kind;
       const ch = CHARACTERS[state.charId];
       const stampsCount = state.stamps.filter(Boolean).length;
       const stampEl = document.getElementById('resultStamp');
@@ -1888,6 +2424,11 @@
 
       if (kind === 'stageClear') {
         state.mode = 'stageClear';
+        setModalUi(false);
+        resultCard.classList.remove('is-compact');
+        rankForm.hidden = true;
+        resultBrandBar.style.display = 'none';
+        btnP.style.display = '';
         stampEl.style.display = 'flex';
         stampEl.style.borderColor = '#ff8fb8';
         stampNum.textContent = `${state.stageIdx + 1}/5`;
@@ -1903,48 +2444,234 @@
         };
         btnS.textContent = '처음 화면으로';
         btnS.onclick = goTitle;
-      } else if (kind === 'victory') {
-        state.mode = 'victory';
-        stampEl.style.display = 'flex';
-        stampEl.style.borderColor = '#ffd452';
-        stampNum.textContent = '정복!';
-        rImg.src = SPRITES_DATA[ch.clear];
-        rTitle.textContent = '★ 팬트리 전코스 정복! ★';
-        rQuote.textContent = '“5개 도장 다 모았다! 오늘 간식은 전부 내 거 ☺️”';
-        btnP.textContent = '다시 도장깨기! 🍒';
-        btnP.onclick = startNewRun;
-        btnS.textContent = '캐릭터 바꾸기';
-        btnS.onclick = goTitle;
       } else {
-        state.mode = 'gameOver';
-        stampEl.style.display = 'none';
-        rImg.src = SPRITES_DATA[ch.fail];
-        rTitle.textContent = '우당탕! 실패했어요';
-        rQuote.textContent = state.hitQuote || ch.hitQuotes[0];
-        btnP.textContent = '다시 도전하기! 💪';
-        btnP.onclick = () => {
+        const isVictory = (kind === 'victory');
+        state.mode = isVictory ? 'victory' : 'gameOver';
+        setModalUi(true);
+        resultCard.classList.add('is-compact');
+        resultBrandBar.style.display = 'flex';
+        if (isVictory) {
+          stampEl.style.display = 'flex';
+          stampEl.style.borderColor = '#ffd452';
+          stampNum.textContent = '정복!';
+          rImg.src = SPRITES_DATA[ch.clear];
+          rTitle.textContent = '★ 팬트리 전코스 정복! ★';
+          rQuote.textContent = '“5개 도장 다 모았다! 오늘 간식은 전부 내 거 ☺️”';
+        } else {
+          stampEl.style.display = 'none';
+          rImg.src = SPRITES_DATA[ch.fail];
+          rTitle.textContent = '우당탕! 게임 오버';
+          rQuote.textContent = state.hitQuote || ch.hitQuotes[0];
+        }
+        const estRank = state.rankings.filter(r => r.score > state.score).length + 1;
+        rankPreviewBadge.textContent = estRank === 1 ? '🥇 현재 1위 기록!' : `🏆 예상 ${estRank}위`;
+        rankForm.hidden = false;
+        btnP.style.display = 'none';
+        playerNameInput.value = state.lastPlayerName || '';
+        playerNameInput.removeAttribute('aria-invalid');
+        rankFormHint.textContent = '';
+        btnS.textContent = '순위표 바로 보기 →';
+        btnS.onclick = () => {
           AudioSys.ensure();
-          state.lives = 3;
-          state.score = 0;
-          state.combo = 0;
-          state.gauge = 0;
-          state.feverTimer = 0;
-          startStage(state.stageIdx);
+          showRanking({ fromRunEnd: true, highlightId: state.lastRecordedId });
         };
-        btnS.textContent = '캐릭터 바꾸기';
-        btnS.onclick = goTitle;
+        if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+          setTimeout(() => {
+            if (!rankForm.hidden && (state.mode === 'gameOver' || state.mode === 'victory')) {
+              playerNameInput.focus();
+            }
+          }, 80);
+        }
       }
 
+      overlayRanking.classList.add('hidden');
+      overlayInfo.classList.add('hidden');
       overlayResult.classList.remove('hidden');
       updateHud();
+    }
+
+    function recordPlayerRank(rawName) {
+      const cleanName = String(rawName || '').replace(/\s+/g, ' ').trim().slice(0, 10);
+      if (!cleanName) {
+        rankFormHint.textContent = '플레이어 이름을 입력하거나 아래 추천 이름을 눌러주세요!';
+        playerNameInput.setAttribute('aria-invalid', 'true');
+        playerNameInput.focus();
+        return;
+      }
+      rankFormHint.textContent = '';
+      playerNameInput.removeAttribute('aria-invalid');
+
+      if (!state.runRecorded) {
+        const entry = {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          name: cleanName,
+          score: Math.max(0, Math.floor(state.score)),
+          charId: CHARACTERS[state.charId] ? state.charId : 'tangyeou',
+          stage: state.stageIdx + 1,
+          cleared: state.lastEndKind === 'victory',
+          stamps: state.stamps.filter(Boolean).length,
+          ts: Date.now()
+        };
+        state.rankings.push(entry);
+        state.rankings.sort(compareRankEntries);
+        state.rankings = state.rankings.slice(0, 20);
+        state.lastPlayerName = cleanName;
+        state.lastRecordedId = entry.id;
+        state.runRecorded = true;
+        if (entry.score > state.bestScore) state.bestScore = entry.score;
+        writeSave();
+        updateHud();
+        AudioSys.sfxGrape();
+      }
+      playerNameInput.blur();
+      showRanking({ fromRunEnd: true, highlightId: state.lastRecordedId });
+    }
+
+    function showRanking({ fromRunEnd = false, highlightId = null } = {}) {
+      AudioSys.stopBgm();
+      stopBonusRound();
+      state.mode = 'ranking';
+      document.body.classList.remove('cover-mode');
+      setModalUi(true);
+      overlayCover.classList.add('hidden');
+      overlayStart.classList.add('hidden');
+      overlayResult.classList.add('hidden');
+      overlayInfo.classList.add('hidden');
+      overlayPause.classList.add('hidden');
+      document.getElementById('overlayBonus').classList.add('hidden');
+
+      rankTableBody.replaceChildren();
+      let highlightedRow = null;
+      const myIdx = highlightId ? state.rankings.findIndex(r => r.id === highlightId) : -1;
+
+      if (state.rankings.length === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 4;
+        td.className = 'rank-empty-cell';
+        td.textContent = '아직 기록된 점수가 없어요. 첫 도장깨기 주인공이 되어보세요! 🍒';
+        tr.appendChild(td);
+        rankTableBody.appendChild(tr);
+      } else {
+        const limit = Math.min(10, state.rankings.length);
+        for (let i = 0; i < limit; i++) {
+          const r = state.rankings[i];
+          const tr = document.createElement('tr');
+          tr.className = 'rank-row' + (r.id === highlightId ? ' is-current' : '');
+
+          const th = document.createElement('th');
+          th.scope = 'row';
+          th.textContent = i === 0 ? '🥇 1' : i === 1 ? '🥈 2' : i === 2 ? '🥉 3' : String(i + 1);
+          tr.appendChild(th);
+
+          const tdPlayer = document.createElement('td');
+          const wrap = document.createElement('div');
+          wrap.className = 'rank-player-cell';
+          const img = document.createElement('img');
+          const chInfo = CHARACTERS[r.charId] || CHARACTERS.tangyeou;
+          img.src = SPRITES_DATA[chInfo.front];
+          img.alt = '';
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'rank-name-txt';
+          nameSpan.textContent = r.name;
+          wrap.appendChild(img);
+          wrap.appendChild(nameSpan);
+          if (r.id === highlightId) {
+            const badge = document.createElement('span');
+            badge.className = 'rank-new-pill';
+            badge.textContent = 'NEW';
+            wrap.appendChild(badge);
+            highlightedRow = tr;
+          }
+          tdPlayer.appendChild(wrap);
+          tr.appendChild(tdPlayer);
+
+          const tdStage = document.createElement('td');
+          tdStage.className = 'rank-stage-cell';
+          tdStage.textContent = r.cleared ? 'ALL★' : `${r.stage}단계`;
+          tr.appendChild(tdStage);
+
+          const tdScore = document.createElement('td');
+          tdScore.className = 'rank-score-cell';
+          tdScore.textContent = r.score.toLocaleString();
+          tr.appendChild(tdScore);
+
+          rankTableBody.appendChild(tr);
+        }
+      }
+
+      if (myIdx >= 0) {
+        const me = state.rankings[myIdx];
+        rankingSub.textContent = fromRunEnd
+          ? `🎉 ${me.name}님, ${myIdx + 1}위에 기록되었어요! 새 게임을 시작할까요?`
+          : `이 기기의 팬트리 도장깨기 명예의 전당 (TOP 10)`;
+        if (myIdx >= 10) {
+          rankMySummary.style.display = 'block';
+          rankMySummary.textContent = `내 이번 기록: ${myIdx + 1}위 · ${me.name} · ${me.score.toLocaleString()}점`;
+        } else {
+          rankMySummary.style.display = 'none';
+        }
+      } else {
+        rankingSub.textContent = fromRunEnd
+          ? '순위 기록을 확인하고 새 게임 여부를 선택하세요!'
+          : '이 기기의 팬트리 도장깨기 명예의 전당 (TOP 10)';
+        rankMySummary.style.display = 'none';
+      }
+
+      btnRankShare.style.display = fromRunEnd ? 'inline-flex' : 'none';
+      overlayRanking.classList.remove('hidden');
+      if (highlightedRow) {
+        setTimeout(() => highlightedRow.scrollIntoView({ block: 'nearest' }), 40);
+      }
+      updateHud();
+    }
+
+    function showInfo(returnTo = 'cover') {
+      state.infoReturnTo = returnTo;
+      if (returnTo !== 'pause') {
+        AudioSys.stopBgm();
+        stopBonusRound();
+      }
+      state.mode = 'info';
+      document.body.classList.remove('cover-mode');
+      setModalUi(true);
+      overlayCover.classList.add('hidden');
+      overlayStart.classList.add('hidden');
+      overlayResult.classList.add('hidden');
+      overlayRanking.classList.add('hidden');
+      overlayPause.classList.add('hidden');
+      document.getElementById('overlayBonus').classList.add('hidden');
+      overlayInfo.classList.remove('hidden');
+    }
+
+    function closeInfo() {
+      overlayInfo.classList.add('hidden');
+      if (state.infoReturnTo === 'ranking') {
+        showRanking({ fromRunEnd: state.runRecorded, highlightId: state.lastRecordedId });
+      } else if (state.infoReturnTo === 'charSelect') {
+        showCharSelect();
+      } else if (state.infoReturnTo === 'result') {
+        setModalUi(true);
+        state.mode = state.lastEndKind === 'victory' ? 'victory' : 'gameOver';
+        overlayResult.classList.remove('hidden');
+      } else if (state.infoReturnTo === 'pause') {
+        setModalUi(false);
+        state.mode = 'paused';
+        overlayPause.classList.remove('hidden');
+      } else {
+        showCover();
+      }
     }
 
     function showCover() {
       AudioSys.stopBgm();
       stopBonusRound();
       state.mode = 'title';
+      setModalUi(false);
       document.body.classList.add('cover-mode');
       overlayResult.classList.add('hidden');
+      overlayRanking.classList.add('hidden');
+      overlayInfo.classList.add('hidden');
       overlayPause.classList.add('hidden');
       document.getElementById('overlayBonus').classList.add('hidden');
       overlayStart.classList.add('hidden');
@@ -1956,9 +2683,12 @@
       AudioSys.stopBgm();
       stopBonusRound();
       state.mode = 'title';
+      setModalUi(false);
       document.body.classList.remove('cover-mode');
       overlayCover.classList.add('hidden');
       overlayResult.classList.add('hidden');
+      overlayRanking.classList.add('hidden');
+      overlayInfo.classList.add('hidden');
       overlayPause.classList.add('hidden');
       document.getElementById('overlayBonus').classList.add('hidden');
       overlayStart.classList.remove('hidden');
@@ -3184,7 +3914,7 @@
       ctx.fillStyle = 'rgba(180, 210, 235, 0.45)';
       ctx.font = 'bold 11px -apple-system, "Noto Sans KR", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('KKITTUNGTANG · @kkittungtang PANTRY POP', W / 2, H - 16);
+      ctx.fillText('KKITTUNGTANG STUDIO · @kkittungtang', W / 2, H - 16);
 
       ctx.restore();
     }
@@ -3200,6 +3930,11 @@
     };
 
     window.addEventListener('keydown', (e) => {
+      const t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) {
+        if (e.key === 'Escape') t.blur();
+        return;
+      }
       if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space',' '].includes(e.key) || keyMap[e.code]) {
         e.preventDefault();
       }
@@ -3218,6 +3953,10 @@
     }, { passive: false });
 
     window.addEventListener('keyup', (e) => {
+      const t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) {
+        return;
+      }
       if (keyMap[e.code]) input[keyMap[e.code]] = false;
     });
 
@@ -3264,9 +4003,15 @@
     btnJump.addEventListener('contextmenu', (e) => e.preventDefault(), { passive: false });
     btnJump.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
 
-    // Prevent Android tablet/Chrome long-press right-click menu, text selection & image drag
-    document.addEventListener('contextmenu', (e) => e.preventDefault(), { passive: false });
-    document.addEventListener('selectstart', (e) => e.preventDefault(), { passive: false });
+    // Prevent Android tablet/Chrome long-press right-click menu, text selection & image drag (allow inside inputs)
+    document.addEventListener('contextmenu', (e) => {
+      if (e.target && e.target.closest('input, textarea')) return;
+      e.preventDefault();
+    }, { passive: false });
+    document.addEventListener('selectstart', (e) => {
+      if (e.target && e.target.closest('input, textarea')) return;
+      e.preventDefault();
+    }, { passive: false });
     document.addEventListener('dragstart', (e) => e.preventDefault(), { passive: false });
     canvas.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
     document.querySelector('.controls-bar').addEventListener('touchstart', (e) => {
@@ -3328,9 +4073,12 @@
       stopBonusRound();
       AudioSys.stopBgm();
       document.body.classList.remove('cover-mode');
+      setModalUi(false);
       overlayCover.classList.add('hidden');
       overlayStart.classList.add('hidden');
       overlayResult.classList.add('hidden');
+      overlayRanking.classList.add('hidden');
+      overlayInfo.classList.add('hidden');
       overlayPause.classList.add('hidden');
       const ov = document.getElementById('overlayBonus');
       ov.classList.remove('hidden');
@@ -3687,8 +4435,26 @@
       c.fillText(stampsCount === 5 ? '정복!' : `${stampsCount}/5`, 0, 54);
       c.restore();
 
+      // Optional player name & rank pill from recorded leaderboard entry
+      if (state.lastRecordedId) {
+        const rIdx = state.rankings.findIndex(r => r.id === state.lastRecordedId);
+        if (rIdx >= 0) {
+          const rEntry = state.rankings[rIdx];
+          c.fillStyle = 'rgba(255, 212, 82, 0.16)';
+          c.strokeStyle = 'rgba(255, 212, 82, 0.65)';
+          c.lineWidth = 4;
+          c.beginPath();
+          c.roundRect(210, 386, 660, 58, 29);
+          c.fill();
+          c.stroke();
+          c.fillStyle = '#ffe8a3';
+          c.font = '900 30px sans-serif';
+          c.fillText(`${rEntry.name} · RANK #${rIdx + 1}`, 540, 426);
+        }
+      }
+
       // Official plush character hero sprite!
-      const heroKey = state.mode === 'gameOver' ? ch.fail : ch.clear;
+      const heroKey = state.lastEndKind === 'gameOver' ? ch.fail : ch.clear;
       const heroImg = images[heroKey];
       if (heroImg && heroImg.complete) {
         const hh = 640;
@@ -3751,7 +4517,7 @@
       // Footer branding
       c.fillStyle = '#9db0cc';
       c.font = '800 34px sans-serif';
-      c.fillText('@kkittungtang · 탕여우 도장깨기!', 540, 1740);
+      c.fillText('@kkittungtang · KKITTUNGTANG STUDIO', 540, 1740);
       c.fillStyle = '#3bd3e6';
       c.font = '700 26px sans-serif';
       c.fillText('#끼뚱탕 #탕여우 #레트로게임 #도장깨기', 540, 1790);
@@ -3764,7 +4530,7 @@
       link.click();
       link.remove();
 
-      const btn = document.getElementById('btnShareCard');
+      const btn = state.mode === 'ranking' ? btnRankShare : document.getElementById('btnShareCard');
       const prev = btn.textContent;
       btn.textContent = '✅ PNG 저장 완료!';
       setTimeout(() => { btn.textContent = prev; }, 1600);
@@ -3797,6 +4563,94 @@
       AudioSys.ensure();
       generateShareCard();
     });
+    document.getElementById('btnCoverRank').addEventListener('click', () => {
+      AudioSys.ensure();
+      AudioSys.tone(520, 0.06, 'triangle', 0.08, 720);
+      showRanking({ fromRunEnd: false, highlightId: state.lastRecordedId });
+    });
+    document.getElementById('btnCoverInfo').addEventListener('click', () => {
+      AudioSys.ensure();
+      showInfo('cover');
+    });
+    document.getElementById('btnStartRank').addEventListener('click', () => {
+      AudioSys.ensure();
+      showRanking({ fromRunEnd: false, highlightId: state.lastRecordedId });
+    });
+    document.getElementById('btnStartInfo').addEventListener('click', () => {
+      AudioSys.ensure();
+      showInfo('charSelect');
+    });
+    document.getElementById('btnResultInfo').addEventListener('click', () => {
+      AudioSys.ensure();
+      showInfo('result');
+    });
+    document.getElementById('btnRankNewGame').addEventListener('click', () => {
+      AudioSys.ensure();
+      startNewRun();
+    });
+    document.getElementById('btnRankPickChar').addEventListener('click', () => {
+      AudioSys.ensure();
+      showCharSelect();
+    });
+    document.getElementById('btnRankHome').addEventListener('click', () => {
+      AudioSys.ensure();
+      showCover();
+    });
+    btnRankShare.addEventListener('click', () => {
+      AudioSys.ensure();
+      generateShareCard();
+    });
+    document.getElementById('btnRankInfo').addEventListener('click', () => {
+      AudioSys.ensure();
+      showInfo('ranking');
+    });
+    document.getElementById('btnInfoClose').addEventListener('click', () => {
+      AudioSys.ensure();
+      closeInfo();
+    });
+    document.getElementById('btnPauseInfo').addEventListener('click', () => {
+      AudioSys.ensure();
+      showInfo('pause');
+    });
+
+    // Quick nickname chips
+    document.querySelectorAll('.rank-chip[data-nick]').forEach(chip => {
+      chip.addEventListener('click', () => {
+        AudioSys.ensure();
+        playerNameInput.value = chip.dataset.nick;
+        playerNameInput.removeAttribute('aria-invalid');
+        rankFormHint.textContent = '';
+        playerNameInput.focus();
+      });
+    });
+
+    // Clear validation feedback while editing name
+    playerNameInput.addEventListener('input', () => {
+      if (rankFormHint.textContent) rankFormHint.textContent = '';
+      playerNameInput.removeAttribute('aria-invalid');
+    });
+
+    // IME-safe Enter-to-submit for Korean/CJK input (Strategy 1 + 2)
+    let lastCompEndTs = null;
+    playerNameInput.addEventListener('compositionend', (e) => {
+      lastCompEndTs = e.timeStamp;
+    });
+    playerNameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (e.isComposing || e.keyCode === 229 || (lastCompEndTs !== null && Math.abs(e.timeStamp - lastCompEndTs) < 50)) {
+          return;
+        }
+        rankForm.requestSubmit();
+      }
+    });
+
+    rankForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      AudioSys.ensure();
+      recordPlayerRank(playerNameInput.value);
+    });
+
     document.getElementById('btnPause').addEventListener('click', togglePause);
     document.getElementById('btnResume').addEventListener('click', togglePause);
     document.getElementById('btnPauseHome').addEventListener('click', showCover);
