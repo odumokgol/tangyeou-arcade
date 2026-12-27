@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>탕여우 도장깨기! — 끼뚱탕 팬트리 대작전</title>
   <meta name="description" content="고전 너구리(폰포코) + 버거타임 스타일의 끼뚱탕 모바일 아케이드 게임. 탕여우·끼여우·뚱따와 함께 사다리를 타고 간식을 지키세요!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="탕여우 도장깨기! — 끼뚱탕 팬트리 대작전" />
+  <meta property="og:description" content="사다리 타고 체리·포도·호빵을 모아 팬트리 5단계를 정복하세요! 고전 너구리 × 버거타임 슬랩스틱 액션" />
+  <meta property="og:image" content="https://tangyeou-arcade.vercel.app/cover.jpg" />
+  <meta property="og:url" content="https://tangyeou-arcade.vercel.app" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="탕여우 도장깨기! — 끼뚱탕 팬트리 대작전" />
+  <meta name="twitter:description" content="사다리 타고 체리·포도·호빵을 모아 팬트리 5단계를 정복하세요!" />
+  <meta name="twitter:image" content="https://tangyeou-arcade.vercel.app/cover.jpg" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🍒</text></svg>" />
   <style>
@@ -560,9 +569,243 @@
       .icon-btn:hover { background: rgba(59, 211, 230, 0.22); }
       .char-card:hover { border-color: rgba(255, 143, 184, 0.65); }
     }
+
+    /* Full-bleed Illustrated Cover / Opening Page */
+    body.cover-mode .hud,
+    body.cover-mode .sub-hud,
+    body.cover-mode .controls-bar {
+      display: none;
+    }
+    body.cover-mode .stage-wrap {
+      border-radius: 20px;
+      border-color: rgba(59, 211, 230, 0.45);
+      box-shadow: 0 0 0 1px rgba(255, 143, 184, 0.22) inset, 0 16px 40px rgba(0, 0, 0, 0.72);
+    }
+
+    .cover-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 16px 18px;
+      background: #0c1224;
+    }
+    .cover-overlay.hidden { display: none; }
+
+    .cover-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 46%;
+      animation: coverBreath 14s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes coverBreath {
+      from { transform: scale(1.0); }
+      to { transform: scale(1.045); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cover-art, .cover-start-btn, .cover-spark { animation: none !important; }
+    }
+
+    .cover-scrim-top {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 36%;
+      background: linear-gradient(180deg, rgba(7, 10, 22, 0.88) 0%, rgba(7, 10, 22, 0.48) 58%, rgba(7, 10, 22, 0) 100%);
+      pointer-events: none;
+    }
+    .cover-scrim-bot {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 34%;
+      background: linear-gradient(0deg, rgba(6, 9, 18, 0.94) 0%, rgba(6, 9, 18, 0.62) 55%, rgba(6, 9, 18, 0) 100%);
+      pointer-events: none;
+    }
+
+    .cover-topbar {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cover-record {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #ffe8a3;
+      background: rgba(8, 12, 24, 0.68);
+      border: 1px solid rgba(255, 212, 82, 0.42);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cover-hero-text {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .cover-pill {
+      padding: 3px 12px;
+      border-radius: 99px;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      color: #7bf0ff;
+      background: rgba(11, 28, 48, 0.72);
+      border: 1px solid rgba(59, 211, 230, 0.55);
+      box-shadow: 0 2px 12px rgba(59, 211, 230, 0.25);
+    }
+    .cover-logo {
+      margin: 0;
+      font-size: clamp(32px, 9.2vw, 42px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: #fff6e8;
+      text-shadow:
+        0 3px 0 #8d2f58,
+        0 6px 0 #4d1730,
+        0 10px 26px rgba(0, 0, 0, 0.78),
+        0 0 22px rgba(255, 168, 206, 0.45);
+      text-wrap: balance;
+    }
+    .cover-sub {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #ffe2ee;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+      letter-spacing: 0.02em;
+    }
+
+    .cover-bottom {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 310px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      margin-top: auto;
+    }
+    .cover-start-btn {
+      width: 100%;
+      min-height: 54px;
+      border: 2px solid #ffe4ee;
+      border-radius: 17px;
+      background: linear-gradient(180deg, #ffbdd6 0%, #ff6ea7 100%);
+      color: #2b101d;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      box-shadow: 0 5px 0 #962857, 0 10px 28px rgba(255, 110, 167, 0.48);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.1;
+      animation: coverPulse 2.4s ease-in-out infinite;
+    }
+    .cover-start-btn small {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      opacity: 0.8;
+    }
+    .cover-start-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #962857;
+      animation: none;
+    }
+    @keyframes coverPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.028); }
+    }
+
+    .cover-sub-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+    .cover-mini-btn {
+      min-height: 42px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(123, 240, 255, 0.48);
+      background: rgba(12, 20, 36, 0.82);
+      color: #fff4e4;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .cover-mini-btn:active { transform: scale(0.95); }
+
+    .cover-credit {
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(215, 228, 248, 0.8);
+      text-shadow: 0 1px 4px #000;
+      letter-spacing: 0.03em;
+    }
+
+    .cover-spark {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff3b0;
+      box-shadow: 0 0 10px #ffd452;
+      pointer-events: none;
+      animation: sparkTwinkle 2.8s ease-in-out infinite;
+    }
+    @keyframes sparkTwinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.7); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    .back-cover-btn {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 5px 10px;
+      border-radius: 99px;
+      border: 1px solid rgba(123, 240, 255, 0.4);
+      background: rgba(14, 22, 38, 0.85);
+      color: #d6ebff;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 32px;
+    }
+    .back-cover-btn:active { transform: scale(0.94); }
   </style>
 </head>
-<body>
+<body class="cover-mode">
   <div class="app-shell">
     <!-- Top Arcade HUD -->
     <header class="hud" aria-label="게임 상태 표시줄">
@@ -587,7 +830,7 @@
       <div class="hud-actions">
         <button id="btnSound" class="icon-btn" type="button" aria-label="소리 켜기 또는 끄기" title="소리">🔊</button>
         <button id="btnPause" class="icon-btn" type="button" aria-label="일시정지" title="일시정지">⏸</button>
-        <button id="btnRestart" class="icon-btn" type="button" aria-label="처음으로" title="처음 화면">🏠</button>
+        <button id="btnRestart" class="icon-btn" type="button" aria-label="표지로 돌아가기" title="표지 화면">🏠</button>
       </div>
     </header>
 
@@ -611,10 +854,45 @@
     <main class="stage-wrap">
       <canvas id="gameCanvas" width="390" height="540" aria-label="탕여우 도장깨기 게임 화면"></canvas>
 
-      <!-- Title & Character Select Overlay -->
-      <section id="overlayStart" class="overlay" role="dialog" aria-modal="true" aria-labelledby="titleHeading">
-        <span class="badge-title">KKITTUNGTANG · RETRO ARCADE</span>
-        <h1 id="titleHeading" class="game-title">탕여우 도장깨기!</h1>
+      <!-- Full-bleed Illustrated Cover / Opening Page -->
+      <section id="overlayCover" class="cover-overlay" role="dialog" aria-modal="true" aria-labelledby="coverLogo">
+        <img id="coverArtImg" class="cover-art" src="./cover.webp" alt="탕여우, 끼여우, 뚱따가 밤의 팬트리에서 체리와 포도, 호빵을 모으는 표지 일러스트" />
+        <div class="cover-scrim-top"></div>
+        <div class="cover-scrim-bot"></div>
+        <span class="cover-spark" style="top:22%; left:16%; animation-delay:0.2s;"></span>
+        <span class="cover-spark" style="top:30%; right:14%; animation-delay:1.1s; width:5px; height:5px;"></span>
+        <span class="cover-spark" style="top:15%; right:28%; animation-delay:1.9s; width:4px; height:4px;"></span>
+        <span class="cover-spark" style="top:42%; left:47%; animation-delay:0.7s; width:5px; height:5px;"></span>
+
+        <div class="cover-topbar">
+          <div id="coverRecord" class="cover-record">★ 0/5 · BEST 0</div>
+          <button id="btnCoverSound" class="icon-btn" type="button" aria-label="소리 켜기 또는 끄기" style="background:rgba(8,12,24,0.68); backdrop-filter:blur(6px);">🔊</button>
+        </div>
+
+        <div class="cover-hero-text">
+          <span class="cover-pill">KKITTUNGTANG · RETRO ARCADE</span>
+          <h1 id="coverLogo" class="cover-logo">탕여우 도장깨기!</h1>
+          <p class="cover-sub">끼뚱탕 팬트리 대작전 🍒</p>
+        </div>
+
+        <div class="cover-bottom">
+          <button id="btnCoverStart" class="cover-start-btn" type="button">
+            <span>게임 시작하기</span>
+            <small>PRESS START</small>
+          </button>
+          <div class="cover-sub-btns">
+            <button id="btnCoverChars" class="cover-mini-btn" type="button">👥 캐릭터 선택</button>
+            <button id="btnCoverBonus" class="cover-mini-btn" type="button">🍳 보너스 요리</button>
+          </div>
+          <span class="cover-credit">@kkittungtang · v1.2</span>
+        </div>
+      </section>
+
+      <!-- Character Select Overlay -->
+      <section id="overlayStart" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="titleHeading">
+        <button id="btnBackCover" class="back-cover-btn" type="button">← 표지</button>
+        <span class="badge-title">CHARACTER SELECT</span>
+        <h2 id="titleHeading" class="game-title" style="font-size:24px;">함께 갈 여우를 골라주세요!</h2>
         <p class="game-subtitle">
           사다리 타고 체리·포도·호빵을 모아 팬트리 5단계를 정복하세요!<br />
           고전 <b>너구리</b> × <b>버거타임</b> 스타일 슬랩스틱 액션 🍒
@@ -1371,11 +1649,15 @@
     const elPassiveFill = document.getElementById('passiveFill');
     const stampDots = [...document.querySelectorAll('.stamp-dot')];
 
+    const overlayCover = document.getElementById('overlayCover');
     const overlayStart = document.getElementById('overlayStart');
     const overlayResult = document.getElementById('overlayResult');
     const overlayPause = document.getElementById('overlayPause');
 
     function updateHud() {
+      const earnedStamps = state.stamps.filter(Boolean).length;
+      const coverRec = document.getElementById('coverRecord');
+      if (coverRec) coverRec.textContent = `★ ${earnedStamps}/5 · BEST ${state.bestScore.toLocaleString()}`;
       elScore.textContent = state.score.toLocaleString();
       elStage.textContent = `${state.stageIdx + 1}/5`;
       const rem = state.stage ? state.stage.items.filter(i => !i.collected).length : 0;
@@ -1469,6 +1751,8 @@
       state.idleSleepTimer = 0;
       state.mode = 'playing';
 
+      document.body.classList.remove('cover-mode');
+      overlayCover.classList.add('hidden');
       overlayStart.classList.add('hidden');
       overlayResult.classList.add('hidden');
       overlayPause.classList.add('hidden');
@@ -1548,15 +1832,34 @@
       updateHud();
     }
 
-    function goTitle() {
+    function showCover() {
       AudioSys.stopBgm();
       stopBonusRound();
       state.mode = 'title';
+      document.body.classList.add('cover-mode');
+      overlayResult.classList.add('hidden');
+      overlayPause.classList.add('hidden');
+      document.getElementById('overlayBonus').classList.add('hidden');
+      overlayStart.classList.add('hidden');
+      overlayCover.classList.remove('hidden');
+      updateHud();
+    }
+
+    function showCharSelect() {
+      AudioSys.stopBgm();
+      stopBonusRound();
+      state.mode = 'title';
+      document.body.classList.remove('cover-mode');
+      overlayCover.classList.add('hidden');
       overlayResult.classList.add('hidden');
       overlayPause.classList.add('hidden');
       document.getElementById('overlayBonus').classList.add('hidden');
       overlayStart.classList.remove('hidden');
       updateHud();
+    }
+
+    function goTitle() {
+      showCharSelect();
     }
 
     function togglePause() {
@@ -2747,6 +3050,8 @@
     function startBonusRound(onComplete) {
       stopBonusRound();
       AudioSys.stopBgm();
+      document.body.classList.remove('cover-mode');
+      overlayCover.classList.add('hidden');
       overlayStart.classList.add('hidden');
       overlayResult.classList.add('hidden');
       overlayPause.classList.add('hidden');
@@ -2832,7 +3137,7 @@
         } else {
           AudioSys.sfxHit();
           foxImg.src = SPRITES_DATA.tangyeou_sit;
-          warnEl.textContent = '😭 재료 소진 · 영업 조기 마감!';
+          warnEl.textContent = bonusState.cheese <= 0 ? '😭 재료 소진 · 영업 조기 마감!' : '⏰ 시간 종료! 오믈렛 미완성';
           warnEl.style.background = '#a61e4d';
           qEl.textContent = '“저는 조금밖에 안 먹었는데요… ☺️”';
         }
@@ -3059,6 +3364,24 @@
     }
 
     document.getElementById('btnStart').addEventListener('click', startNewRun);
+    document.getElementById('btnCoverStart').addEventListener('click', () => {
+      AudioSys.ensure();
+      AudioSys.tone(523, 0.08, 'triangle', 0.1, 784);
+      startNewRun();
+    });
+    document.getElementById('btnCoverChars').addEventListener('click', () => {
+      AudioSys.ensure();
+      AudioSys.tone(480, 0.06, 'triangle', 0.08, 640);
+      showCharSelect();
+    });
+    document.getElementById('btnCoverBonus').addEventListener('click', () => {
+      AudioSys.ensure();
+      startBonusRound(null);
+    });
+    document.getElementById('btnBackCover').addEventListener('click', () => {
+      AudioSys.ensure();
+      showCover();
+    });
     document.getElementById('btnBonusTitle').addEventListener('click', () => {
       AudioSys.ensure();
       startBonusRound(null);
@@ -3069,12 +3392,23 @@
     });
     document.getElementById('btnPause').addEventListener('click', togglePause);
     document.getElementById('btnResume').addEventListener('click', togglePause);
-    document.getElementById('btnPauseHome').addEventListener('click', goTitle);
-    document.getElementById('btnRestart').addEventListener('click', goTitle);
-    document.getElementById('btnSound').addEventListener('click', (e) => {
+    document.getElementById('btnPauseHome').addEventListener('click', showCover);
+    document.getElementById('btnRestart').addEventListener('click', showCover);
+    const syncSoundBtns = () => {
+      const icon = AudioSys.muted ? '🔇' : '🔊';
+      document.getElementById('btnSound').textContent = icon;
+      const cs = document.getElementById('btnCoverSound');
+      if (cs) cs.textContent = icon;
+    };
+    document.getElementById('btnSound').addEventListener('click', () => {
       AudioSys.ensure();
       AudioSys.muted = !AudioSys.muted;
-      e.currentTarget.textContent = AudioSys.muted ? '🔇' : '🔊';
+      syncSoundBtns();
+    });
+    document.getElementById('btnCoverSound').addEventListener('click', () => {
+      AudioSys.ensure();
+      AudioSys.muted = !AudioSys.muted;
+      syncSoundBtns();
     });
 
     // Clear stuck keys when tab loses visibility
