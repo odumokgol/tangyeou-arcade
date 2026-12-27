@@ -16,6 +16,10 @@
 - **모바일 멀티터치 가상 D-패드 + 대형 점프 버튼 & 키보드(`←↑↓→` / `WASD` + `Space`)**
 - **Web Audio API 레트로 칩튠 BGM/효과음**
 
+## 바로 플레이하기
+- **Vercel (메인)**: https://tangyeou-arcade.vercel.app
+- **GitHub Pages (미러)**: https://odumokgol.github.io/tangyeou-arcade/
+
 ## 배포
 - **GitHub Pages**: `main` 브랜치 푸시 시 `.github/workflows/pages.yml` 자동 배포
-- **Vercel**: GitHub 저장소 연결 후 Framework Preset `Other`, Output Directory `.` 그대로 배포
+- **Vercel**: GitHub 저장소 연결 후 Framework Preset `Other`, Output Directory `.` 그대로 배포 (`main` 푸시 시 자동 반영)
