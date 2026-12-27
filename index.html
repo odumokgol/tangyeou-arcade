@@ -976,7 +976,7 @@
             <button id="btnCoverChars" class="cover-mini-btn" type="button">👥 캐릭터 선택</button>
             <button id="btnCoverBonus" class="cover-mini-btn" type="button">🍳 보너스 요리</button>
           </div>
-          <span class="cover-credit">@kkittungtang · v1.4</span>
+          <span class="cover-credit">@kkittungtang · v1.5</span>
         </div>
       </section>
 
@@ -2178,7 +2178,7 @@
           if (moveY !== 0) {
             p.y += moveY * climbSpeed * dt;
             const prevS = Math.sin(p.walkPhase);
-            p.walkPhase += dt * 13.5;
+            p.walkPhase += Math.abs(moveY * climbSpeed * dt) * Math.PI / 9;
             // Cute tail-wiggle sparkle while shaking hips on ladder!
             if (prevS * Math.sin(p.walkPhase) < 0 && Math.random() < 0.45) {
               const side = Math.sin(p.walkPhase) >= 0 ? 1 : -1;
@@ -2235,7 +2235,7 @@
           p.facing = moveX < 0 ? -1 : 1;
           if (p.onGround) {
             const prevSin = Math.sin(p.walkPhase);
-            p.walkPhase += dt * (12.5 + (state.chubbyTimer > 0 ? 4.5 : 0));
+            p.walkPhase += Math.abs(p.vx) * dt / 6.5;
             // Cute footstep puff right when paw taps platform!
             if (prevSin * Math.sin(p.walkPhase) < 0 && Math.random() < 0.65) {
               state.particles.push({
@@ -2251,7 +2251,6 @@
             }
           }
         } else if (p.onGround) {
-          p.walkPhase *= Math.max(0, 1 - dt * 10);
         }
 
         // Coyote time
@@ -2922,96 +2921,135 @@
       const isJumping = !p.onLadder && !p.onGround;
       const drawH = state.chubbyTimer > 0 ? 58 : 55;
 
-      // --- 1) CLIMBING: adorable split-hinged HIP-WAGGING (엉덩이 씰룩씰룩!) ---
+      // ===== v1.5 PRECISE PLUSH RIG: sprites are sliced into head / torso / arms / feet hinges =====
+      const dtv = Math.max(0, Math.min(0.05, t - (p._gt === undefined ? t : p._gt)));
+      p._gt = t;
+      const gaitTarget = isClimbing ? ((input.up || input.down) ? 1 : 0) : (isWalking ? 1 : 0);
+      p.gait = (p.gait || 0) + (gaitTarget - (p.gait || 0)) * Math.min(1, dtv * 14);
+      const gt = p.gait;
+      const ph = p.walkPhase;
+      const wMul = state.chubbyTimer > 0 ? 1.16 : 1;
+      // Draws a fractional source rectangle in "feet-origin" coordinates
+      const rig = (img, x0, y0, x1, y1, ox, oy) => {
+        const nw = img.naturalWidth, nh = img.naturalHeight;
+        const u = drawH / nh, ux = u * wMul;
+        ctx.drawImage(img, x0 * nw, y0 * nh, (x1 - x0) * nw, (y1 - y0) * nh,
+          (x0 - 0.5) * nw * ux + (ox || 0), (y0 - 1) * nh * u + 1 + (oy || 0),
+          (x1 - x0) * nw * ux, (y1 - y0) * nh * u + 0.4);
+      };
+      // Hinged part: rotate/translate about a pivot given in fractional source coordinates
+      const hinge = (img, px, py, ang, tx, ty, fn) => {
+        const nw = img.naturalWidth, nh = img.naturalHeight;
+        const u = drawH / nh;
+        const X = (px - 0.5) * nw * u * wMul, Y = (py - 1) * nh * u + 1;
+        ctx.save();
+        ctx.translate(X + tx, Y + ty);
+        ctx.rotate(ang);
+        ctx.translate(-X, -Y);
+        fn();
+        ctx.restore();
+      };
+
+      // --- 1) CLIMBING: back view, hand-over-hand + alternating feet + hip wag ---
       if (isClimbing) {
         const img = images[ch.back];
-        const aspect = (img && img.naturalHeight) ? img.naturalWidth / img.naturalHeight : 0.56;
-        const drawW = drawH * aspect * (state.chubbyTimer > 0 ? 1.15 : 1);
+        const ready = img && img.complete && img.naturalHeight > 0;
         const moving = input.up || input.down;
-        const shimmy = moving ? Math.sin(p.walkPhase) : Math.sin(t * 2.6) * 0.25;
-        const climbBob = moving ? Math.abs(Math.cos(p.walkPhase)) * -2.8 : 0;
-
-        if (img && img.complete && img.naturalHeight > 0) {
-          const nw = img.naturalWidth;
-          const nh = img.naturalHeight;
-          const splitFrac = 0.52; // Top 52% = head/ears/bow/upper back; Bottom 48% = hips + fluffy tail!
-          const sySplit = Math.round(nh * splitFrac);
-          const dhTop = drawH * splitFrac;
-          const dhBot = drawH - dhTop;
-
-          // Draw lower hips & tail first (swings side-to-side happily!)
+        const s = Math.sin(ph) * gt + (moving ? 0 : Math.sin(t * 2.6) * 0.22);
+        const c2 = Math.abs(Math.cos(ph)) * gt;
+        if (ready) {
           ctx.save();
-          ctx.translate(p.x + shimmy * 4.2, p.y + climbBob - dhBot);
-          ctx.rotate(shimmy * 0.16);
-          ctx.scale(p.squashX * (1 + Math.abs(shimmy) * 0.05), p.squashY);
-          ctx.drawImage(img, 0, sySplit - 2, nw, nh - sySplit + 2, -drawW / 2, -1.5, drawW, dhBot + 2);
-          ctx.restore();
-
-          // Draw upper head/bow/ears countering gently!
-          ctx.save();
-          ctx.translate(p.x - shimmy * 1.4, p.y + climbBob - dhBot);
-          ctx.rotate(-shimmy * 0.08);
+          ctx.translate(p.x, p.y - c2 * 1.6);
           ctx.scale(p.squashX, p.squashY);
-          ctx.drawImage(img, 0, 0, nw, sySplit + 2, -drawW / 2, -dhTop, drawW, dhTop + 1.5);
+          const sL = Math.max(0, s), sR = Math.max(0, -s);
+          // feet: alternate lifting like stepping on rungs
+          hinge(img, 0.28, 0.80, -sL * 0.22, 0, -sL * 4.2, () => rig(img, 0.0, 0.76, 0.5, 1.0));
+          hinge(img, 0.72, 0.80, sR * 0.22, 0, -sR * 4.2, () => rig(img, 0.5, 0.76, 1.0, 1.0));
+          // hips + tail sway (엉덩이 씰룩), pivot at the base
+          hinge(img, 0.5, 0.80, s * 0.13, s * 3.6, 0, () => {
+            rig(img, 0.0, 0.40, 1.0, 0.83);
+            // reaching arms: the arm on the rising side stretches up toward the next rung
+            hinge(img, 0.12, 0.50, -sL * 0.16, 0, -sL * 3.6, () => rig(img, 0.0, 0.44, 0.24, 0.74));
+            hinge(img, 0.88, 0.50, sR * 0.16, 0, -sR * 3.6, () => rig(img, 0.76, 0.44, 1.0, 0.74));
+          });
+          // head: counter-tilt and look toward the reaching hand
+          hinge(img, 0.5, 0.42, -s * 0.08, s * 1.7, -c2 * 0.8, () => rig(img, 0.0, 0.0, 1.0, 0.44));
           ctx.restore();
-
-          // Cute playful wiggle ticks near butt when actively climbing!
-          if (moving && Math.abs(shimmy) > 0.72) {
+          if (moving && Math.abs(s) > 0.8) {
             ctx.save();
             ctx.strokeStyle = 'rgba(255, 224, 240, 0.85)';
             ctx.lineWidth = 1.8;
-            const sgn = shimmy > 0 ? 1 : -1;
-            const wx = p.x + sgn * (drawW * 0.56 + 4);
-            const wy = p.y - 16;
+            const sgn = s > 0 ? 1 : -1;
             ctx.beginPath();
-            ctx.arc(wx, wy, 5, sgn > 0 ? -0.9 : Math.PI - 0.9, sgn > 0 ? 0.9 : Math.PI + 0.9);
+            ctx.arc(p.x + sgn * (drawH * 0.34 + 6), p.y - 16, 5, sgn > 0 ? -0.9 : Math.PI - 0.9, sgn > 0 ? 0.9 : Math.PI + 0.9);
             ctx.stroke();
             ctx.restore();
           }
         }
+      } else if ((isWalking || (isJumping && ch.id !== 'tangyeou')) && images[ch.side] && images[ch.side].complete && images[ch.side].naturalHeight > 0) {
+        // --- 2) WALK CYCLE / JUMP (side rig, sprite natively faces left) ---
+        const img = images[ch.side];
+        const flipX = p.facing > 0;
+        let bob = 0, lean = 0, roll = 0, headLag = 0;
+        const foot = [{ a: 0, x: 0, y: 0 }, { a: 0, x: 0, y: 0 }];
+        if (isWalking) {
+          for (let i = 0; i < 2; i++) {
+            const f = ph + i * Math.PI;
+            const cs = Math.cos(f), sn = Math.sin(f);
+            foot[i].a = cs * 0.34 * gt;                  // thigh swing about the hip
+            foot[i].y = -Math.max(0, -sn) * 3.6 * gt;    // lift only during the swing phase
+            foot[i].x = -cs * 1.2 * gt;
+          }
+          bob = -Math.abs(Math.sin(ph)) * 2.4 * gt;      // highest at mid-stance, lowest at double support
+          lean = -0.06 * gt;
+          roll = Math.sin(ph) * 0.035 * gt;
+          headLag = Math.sin(ph - 0.9) * 0.05 * gt;
+        } else {
+          // jump: crouch/launch -> tuck on the way up -> reach on the way down
+          const k = Math.max(-1, Math.min(1, p.vy / 280));
+          const up = Math.max(0, -k), down = Math.max(0, k);
+          foot[0].a = up * 0.55 - down * 0.30; foot[0].y = -up * 5.5 + down * 0.5; foot[0].x = -up * 1.5;
+          foot[1].a = -up * 0.65 + down * 0.45; foot[1].y = -up * 3.5; foot[1].x = up * 1.5;
+          lean = -0.12 + k * 0.2;
+          bob = 0;
+          headLag = -k * 0.08;
+        }
+        const sxx = isJumping ? (p.vy < 0 ? 0.94 : 1.04) : 1;
+        const syy = isJumping ? (p.vy < 0 ? 1.07 : 0.97) : 1 + Math.cos(ph * 2) * 0.02 * gt;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.scale((flipX ? -1 : 1) * p.squashX * sxx, p.squashY * syy);
+        // back foot, front foot (sprite space faces left; front half = left)
+        for (let i = 1; i >= 0; i--) {
+          const fo = foot[i];
+          const x0 = i === 0 ? 0.0 : 0.46, x1 = i === 0 ? 0.56 : 1.0;
+          hinge(img, i === 0 ? 0.36 : 0.62, 0.78, fo.a, fo.x, fo.y + bob * 0.4, () => rig(img, x0, 0.74, x1, 1.0));
+        }
+        // torso + head on a leaning hinge centered at the hips
+        hinge(img, 0.5, 0.80, lean + roll, 0, bob, () => {
+          rig(img, 0.0, 0.34, 1.0, 0.83);
+          hinge(img, 0.42, 0.36, headLag, 0, -Math.abs(Math.sin(ph - 0.7)) * 0.7 * gt, () => rig(img, 0.0, 0.0, 1.0, 0.40));
+        });
+        ctx.restore();
       } else {
-        // --- 2) WALKING / JUMPING / IDLE ---
+        // --- 3) IDLE / tangyeou special jump pose ---
         let imgKey = ch.front;
         let flipX = false;
-        let bob = Math.sin(t * 3.5) * 1.1;
-        let tilt = 0;
-        let sx = 1;
-        let sy = 1;
-
+        let bob = 0, tilt = 0, sx = 1, sy = 1;
         if (isJumping) {
-          if (ch.id === 'tangyeou') {
-            imgKey = ch.jump;
-            flipX = p.facing > 0;
-          } else {
-            imgKey = ch.side;
-            flipX = p.facing > 0;
-          }
-          // Dynamic airborne pitch + stretch!
+          imgKey = ch.jump;
+          flipX = p.facing > 0;
           const vyNorm = Math.max(-1, Math.min(1, p.vy / 280));
-          tilt = (p.facing < 0 ? -1 : 1) * (-0.16 + vyNorm * 0.28);
-          sx = vyNorm < 0 ? 0.9 : 1.08;
-          sy = vyNorm < 0 ? 1.12 : 0.94;
-          bob = 0;
-        } else if (isWalking) {
-          imgKey = ch.side;
-          flipX = p.facing > 0; // our side sprites naturally face left!
-          // Energetic plush stride bounce + lean + squash-stretch!
-          bob = -Math.abs(Math.sin(p.walkPhase)) * 5.2;
-          tilt = Math.sin(p.walkPhase) * 0.12 + p.facing * 0.06;
-          sx = 1 + Math.cos(p.walkPhase * 2) * 0.06;
-          sy = 1 - Math.cos(p.walkPhase * 2) * 0.06;
+          tilt = (p.facing < 0 ? -1 : 1) * (-0.12 + vyNorm * 0.22);
+          sx = vyNorm < 0 ? 0.94 : 1.05;
+          sy = vyNorm < 0 ? 1.08 : 0.96;
         } else {
-          imgKey = ch.front;
-          // Cozy gentle breathing idle!
           sx = 1 + Math.sin(t * 3.2) * 0.02;
           sy = 1 - Math.sin(t * 3.2) * 0.02;
-          bob = 0;
         }
-
         const img = images[imgKey];
         const aspect = (img && img.naturalHeight) ? img.naturalWidth / img.naturalHeight : 0.62;
-        const drawW = drawH * aspect * (state.chubbyTimer > 0 ? 1.18 : 1);
-
+        const drawW = drawH * aspect * wMul;
         ctx.save();
         ctx.translate(p.x, p.y + bob);
         ctx.rotate(tilt);
