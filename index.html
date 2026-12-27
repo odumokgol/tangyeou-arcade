@@ -37,6 +37,8 @@
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-user-drag: none;
       user-select: none;
       -webkit-user-select: none;
     }
@@ -51,7 +53,8 @@
       color: var(--cream);
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
       overflow: hidden;
-      touch-action: manipulation;
+      overscroll-behavior: none;
+      touch-action: none;
     }
 
     .app-shell {
@@ -893,7 +896,7 @@
             <button id="btnCoverChars" class="cover-mini-btn" type="button">👥 캐릭터 선택</button>
             <button id="btnCoverBonus" class="cover-mini-btn" type="button">🍳 보너스 요리</button>
           </div>
-          <span class="cover-credit">@kkittungtang · v1.2</span>
+          <span class="cover-credit">@kkittungtang · v1.3</span>
         </div>
       </section>
 
