@@ -227,6 +227,7 @@
       position: relative;
       flex: 1 1 auto;
       min-height: 0;
+      min-width: 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -235,13 +236,16 @@
       border: 2px solid #22354f;
       box-shadow: 0 0 0 1px #0d1624 inset, 0 8px 26px rgba(0, 0, 0, 0.65);
       overflow: hidden;
+      touch-action: none;
     }
 
     canvas#gameCanvas {
       display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      aspect-ratio: 390 / 540;
       touch-action: none;
     }
 
@@ -3000,12 +3004,15 @@
       btn.addEventListener('pointerup', off);
       btn.addEventListener('pointercancel', off);
       btn.addEventListener('lostpointercapture', off);
+      btn.addEventListener('contextmenu', (e) => e.preventDefault(), { passive: false });
+      btn.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
     });
 
     const btnJump = document.getElementById('btnJump');
     const jumpOn = (e) => {
       e.preventDefault();
       AudioSys.ensure();
+      btnJump.setPointerCapture?.(e.pointerId);
       input.jumpBuffer = 0.16;
       btnJump.classList.add('active');
     };
@@ -3016,6 +3023,19 @@
     btnJump.addEventListener('pointerdown', jumpOn);
     btnJump.addEventListener('pointerup', jumpOff);
     btnJump.addEventListener('pointercancel', jumpOff);
+    btnJump.addEventListener('lostpointercapture', jumpOff);
+    btnJump.addEventListener('contextmenu', (e) => e.preventDefault(), { passive: false });
+    btnJump.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
+
+    // Prevent Android tablet/Chrome long-press right-click menu, text selection & image drag
+    document.addEventListener('contextmenu', (e) => e.preventDefault(), { passive: false });
+    document.addEventListener('selectstart', (e) => e.preventDefault(), { passive: false });
+    document.addEventListener('dragstart', (e) => e.preventDefault(), { passive: false });
+    canvas.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
+    document.querySelector('.controls-bar').addEventListener('touchstart', (e) => {
+      if (e.target.closest('button')) return;
+      e.preventDefault();
+    }, { passive: false });
 
     // Character selector
     document.querySelectorAll('.char-card').forEach(card => {
