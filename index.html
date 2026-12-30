@@ -767,8 +767,8 @@
 
     .cover-sub-btns {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
       width: 100%;
     }
     .cover-mini-btn {
@@ -825,86 +825,6 @@
       min-height: 32px;
     }
     .back-cover-btn:active { transform: scale(0.94); }
-
-    /* Bonus Cooking v2 Animations */
-    @keyframes panFlip {
-      0% { transform: scale(1) rotate(0deg); }
-      35% { transform: scale(1.08, 0.92) rotate(-7deg) translateY(-6px); }
-      70% { transform: scale(0.96, 1.06) rotate(4deg) translateY(-2px); }
-      100% { transform: scale(1) rotate(0deg); }
-    }
-    .pan-flip { animation: panFlip 0.24s ease-out; }
-    @keyframes bonusPop {
-      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.75); }
-      20% { opacity: 1; transform: translate(-50%, -8px) scale(1.1); }
-      100% { opacity: 0; transform: translate(-50%, -36px) scale(0.95); }
-    }
-    .bonus-float {
-      position: absolute;
-      pointer-events: none;
-      font-size: 13px;
-      font-weight: 900;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.8);
-      white-space: nowrap;
-      z-index: 6;
-      animation: bonusPop 0.72s ease-out forwards;
-    }
-    @keyframes warnPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.08); }
-    }
-    .warn-urgent { animation: warnPulse 0.35s ease-in-out infinite; }
-    .heat-track {
-      position: relative;
-      width: 100%;
-      height: 12px;
-      border-radius: 99px;
-      background: #2b1811;
-      border: 1px solid #d99b68;
-      overflow: hidden;
-    }
-    .heat-zone {
-      position: absolute;
-      top: 0; bottom: 0;
-      left: 36%; width: 28%;
-      background: linear-gradient(90deg, rgba(255,180,60,0.28), rgba(255,212,82,0.88), rgba(255,180,60,0.28));
-      border-left: 1px dashed #fff3bf;
-      border-right: 1px dashed #fff3bf;
-    }
-    .heat-cursor {
-      position: absolute;
-      top: -1px; bottom: -1px;
-      width: 8px;
-      border-radius: 4px;
-      background: #fff;
-      box-shadow: 0 0 8px #ffd452;
-      transform: translateX(-50%);
-    }
-    .bonus-stage-pills {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-      width: 100%;
-      font-size: 10px;
-      font-weight: 800;
-    }
-    .bonus-step {
-      padding: 3px 4px;
-      border-radius: 7px;
-      background: rgba(255,255,255,0.08);
-      color: #cbb09a;
-      border: 1px solid transparent;
-    }
-    .bonus-step.active {
-      background: rgba(255, 212, 82, 0.2);
-      color: #ffe89e;
-      border-color: rgba(255, 212, 82, 0.55);
-    }
-    .bonus-step.done {
-      background: rgba(94, 218, 128, 0.2);
-      color: #b2f2bb;
-      border-color: rgba(94, 218, 128, 0.45);
-    }
 
     /* v1.6 High-Score Name Entry, Ranking Board, Developer Info & Instagram */
     .rank-entry-box {
@@ -1266,149 +1186,11 @@
     }
     .gh-link:focus-visible, .ig-btn:focus-visible, .ig-pill-link:focus-visible,
     .info-pill-btn:focus-visible, .info-link-btn:focus-visible,
-    .rank-chip:focus-visible, .bonus-bar-btn:focus-visible, .bonus-bar-link:focus-visible {
+    .rank-chip:focus-visible {
       outline: 2px solid var(--cyan);
       outline-offset: 2px;
     }
 
-    /* v1.7 Embedded Bonus Restaurant Game (https://odumokgol.github.io/tangyeou-arcade/restaurant/) */
-    body.bonus-mode .hud,
-    body.bonus-mode .sub-hud,
-    body.bonus-mode .controls-bar {
-      display: none;
-    }
-    body.bonus-mode {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    body.bonus-mode .app-shell {
-      width: 100%;
-      max-width: 460px;
-      height: 100dvh;
-      max-height: 932px;
-      padding: max(4px, env(safe-area-inset-top, 0px)) max(4px, env(safe-area-inset-right, 0px)) max(4px, env(safe-area-inset-bottom, 0px)) max(4px, env(safe-area-inset-left, 0px));
-    }
-    @media (min-width: 680px) {
-      body.bonus-mode .app-shell { max-width: 446px; }
-    }
-    body.bonus-mode .stage-wrap {
-      border-radius: 16px;
-      border-color: rgba(217, 155, 104, 0.72);
-    }
-    .bonus-embed-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 25;
-      display: flex;
-      flex-direction: column;
-      background: #2c1b10;
-      overflow: hidden;
-    }
-    .bonus-embed-overlay.hidden { display: none; }
-    .bonus-embed-bar {
-      flex: 0 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      min-height: 44px;
-      padding: 5px 8px;
-      background: linear-gradient(180deg, #5b371e 0%, #3f2514 100%);
-      border-bottom: 2px solid #241309;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-    }
-    .bonus-bar-title {
-      font-size: 12.5px;
-      font-weight: 900;
-      color: #fff4e4;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      min-width: 0;
-    }
-    .bonus-bar-actions {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-    .bonus-bar-link,
-    .bonus-bar-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 34px;
-      padding: 5px 10px;
-      border-radius: 10px;
-      font-size: 11.5px;
-      font-weight: 900;
-      text-decoration: none;
-      cursor: pointer;
-      white-space: nowrap;
-      touch-action: manipulation;
-    }
-    .bonus-bar-link {
-      border: 1.5px solid rgba(255, 224, 178, 0.45);
-      background: rgba(255, 244, 228, 0.1);
-      color: #ffe8c8;
-    }
-    .bonus-bar-btn {
-      border: 1.5px solid #ffd452;
-      background: linear-gradient(180deg, #ffdf7d 0%, #f5b942 100%);
-      color: #2b180b;
-      box-shadow: 0 2px 0 #9c6812;
-    }
-    .bonus-bar-btn:active, .bonus-bar-link:active { transform: scale(0.95); }
-    .bonus-frame-wrap {
-      position: relative;
-      flex: 1 1 auto;
-      min-height: 0;
-      width: 100%;
-      background: #eedcc0;
-    }
-    #bonusFrame {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-      background: #eedcc0;
-    }
-    .bonus-frame-loader {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 18px;
-      text-align: center;
-      background: radial-gradient(circle at 50% 35%, #fff5e3 0%, #e7d1b0 100%);
-      color: #4a2b13;
-      z-index: 2;
-    }
-    .bonus-frame-loader.hidden { display: none; }
-    .bonus-frame-loader p {
-      margin: 0;
-      font-size: 13px;
-      font-weight: 800;
-      line-height: 1.45;
-      word-break: keep-all;
-    }
-    .bonus-frame-loader a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 40px;
-      padding: 8px 14px;
-      border-radius: 12px;
-      background: #8b552e;
-      color: #fff8ee;
-      font-size: 12.5px;
-      font-weight: 800;
-      text-decoration: none;
-    }
   </style>
 </head>
 <body class="cover-mode" oncontextmenu="return false;">
@@ -1494,13 +1276,12 @@
           <div class="cover-sub-btns">
             <button id="btnCoverChars" class="cover-mini-btn" type="button">👥 캐릭터</button>
             <button id="btnCoverRank" class="cover-mini-btn" type="button">🏆 순위표</button>
-            <button id="btnCoverBonus" class="cover-mini-btn" type="button">🍳 보너스</button>
           </div>
           <div class="cover-meta-row">
             <a id="linkCoverInstagram" class="ig-pill-link" href="https://www.instagram.com/kkittungtang/" target="_blank" rel="noopener noreferrer" aria-label="끼뚱탕 공식 인스타그램 @kkittungtang 새 창 열기">📸 @kkittungtang</a>
             <button id="btnCoverInfo" class="info-pill-btn" type="button">ℹ️ 개발자 정보</button>
           </div>
-          <span class="cover-credit">@kkittungtang · KKITTUNGTANG STUDIO · v1.8</span>
+          <span class="cover-credit">@kkittungtang · KKITTUNGTANG STUDIO · v1.9</span>
         </div>
       </section>
 
@@ -1535,7 +1316,6 @@
         <div style="display:flex; gap:8px; width:100%; max-width:280px; justify-content:center;">
           <button id="btnStart" class="primary-btn" type="button" style="flex:1;">도장깨기 시작! 🍒</button>
         </div>
-        <button id="btnBonusTitle" class="secondary-btn" type="button" style="width:100%; max-width:260px;">🍳 보너스: 탕여우의 작은 식당</button>
         <div style="display:flex; gap:6px; width:100%; max-width:260px;">
           <button id="btnStartRank" class="secondary-btn" type="button" style="flex:1; font-size:12px; padding:7px 8px;">🏆 순위표</button>
           <button id="btnStartInfo" class="secondary-btn" type="button" style="flex:1; font-size:12px; padding:7px 8px;">ℹ️ 개발자 · 인스타</button>
@@ -1546,25 +1326,6 @@
           <span>🟡 항아리 복불복</span>
           <span>🥪 트레이 밟아 드롭</span>
           <span>📌 압정·청소기 점프</span>
-        </div>
-      </section>
-
-      <!-- Bonus Round Overlay: Linked 탕여우의 작은 식당 -->
-      <section id="overlayBonus" class="bonus-embed-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="bonusEmbedTitle">
-        <div class="bonus-embed-bar">
-          <span id="bonusEmbedTitle" class="bonus-bar-title">🍳 보너스 · 탕여우의 작은 식당</span>
-          <div class="bonus-bar-actions">
-            <a id="bonusOpenExternal" class="bonus-bar-link" href="https://odumokgol.github.io/tangyeou-arcade/restaurant/" target="_blank" rel="noopener noreferrer" aria-label="탕여우의 작은 식당 새 창에서 열기">↗ 새 창</a>
-            <button id="btnBonusExit" class="bonus-bar-btn" type="button">← 돌아가기</button>
-          </div>
-        </div>
-        <div class="bonus-frame-wrap">
-          <div id="bonusFrameLoader" class="bonus-frame-loader">
-            <span style="font-size:38px; line-height:1;">🍳</span>
-            <p id="bonusLoaderText">탕여우의 작은 식당을 여는 중…</p>
-            <a href="https://odumokgol.github.io/tangyeou-arcade/restaurant/" target="_blank" rel="noopener noreferrer">↗ 새 창에서 바로 열기</a>
-          </div>
-          <iframe id="bonusFrame" title="탕여우의 작은 식당 보너스 게임" allow="autoplay"></iframe>
         </div>
       </section>
 
@@ -1663,8 +1424,7 @@
           <dl class="info-dl">
             <div><dt>개발 · 제작</dt><dd>끼뚱탕 스튜디오 (KKITTUNGTANG STUDIO)</dd></div>
             <div><dt>오리지널 IP</dt><dd>끼뚱탕 — 끼여우 · 뚱따 · 탕여우</dd></div>
-            <div><dt>게임 버전</dt><dd>탕여우 도장깨기! v1.8 (10단계 · HTML5 Canvas · Web Audio)</dd></div>
-            <div><dt>보너스 게임</dt><dd><a href="https://odumokgol.github.io/tangyeou-arcade/restaurant/" target="_blank" rel="noopener noreferrer" style="color:#7bf0ff; text-decoration:none;">탕여우의 작은 식당 ↗</a></dd></div>
+            <div><dt>게임 버전</dt><dd>탕여우 도장깨기! v1.9 (10단계 · HTML5 Canvas · Web Audio)</dd></div>
             <div><dt>공식 인스타</dt><dd>@kkittungtang</dd></div>
           </dl>
           <a class="ig-btn" style="width:100%; min-height:46px; font-size:13px;" href="https://www.instagram.com/kkittungtang/" target="_blank" rel="noopener noreferrer">
@@ -2564,7 +2324,7 @@
     const saved = loadSave();
     const initialRankings = sanitizeRankings(saved.rankings);
     const state = {
-      mode: 'title', // 'title' | 'playing' | 'paused' | 'stageClear' | 'gameOver' | 'victory' | 'ranking' | 'info' | 'bonus'
+      mode: 'title', // 'title' | 'playing' | 'paused' | 'stageClear' | 'gameOver' | 'victory' | 'ranking' | 'info'
       charId: 'tangyeou',
       stageIdx: 0,
       score: 0,
@@ -2772,7 +2532,6 @@
       state.idleSleepTimer = 0;
       state.mode = 'playing';
 
-      stopBonusRound();
       document.body.classList.remove('cover-mode');
       setModalUi(false);
       overlayCover.classList.add('hidden');
@@ -2818,12 +2577,10 @@
         rImg.src = SPRITES_DATA[ch.clear];
         rTitle.textContent = `${state.stageIdx + 1}단계 도장 쾅!`;
         rQuote.textContent = ch.winQuotes[Math.floor(Math.random() * ch.winQuotes.length)];
-        const goBonus = [1, 3, 5, 7].includes(state.stageIdx);
-        btnP.textContent = goBonus ? '🍳 보너스 요리 도전! →' : `다음 스테이지 (${state.stageIdx + 2}/${TOTAL_STAGES}) →`;
+        btnP.textContent = `다음 스테이지 (${state.stageIdx + 2}/${TOTAL_STAGES}) →`;
         btnP.onclick = () => {
           AudioSys.ensure();
-          if (goBonus) startBonusRound(() => startStage(state.stageIdx + 1), 'stageClear');
-          else startStage(state.stageIdx + 1);
+          startStage(state.stageIdx + 1);
         };
         btnS.textContent = '처음 화면으로';
         btnS.onclick = goTitle;
@@ -2912,7 +2669,6 @@
 
     function showRanking({ fromRunEnd = false, highlightId = null } = {}) {
       AudioSys.stopBgm();
-      stopBonusRound();
       state.mode = 'ranking';
       document.body.classList.remove('cover-mode');
       setModalUi(true);
@@ -2921,7 +2677,6 @@
       overlayResult.classList.add('hidden');
       overlayInfo.classList.add('hidden');
       overlayPause.classList.add('hidden');
-      document.getElementById('overlayBonus').classList.add('hidden');
 
       rankTableBody.replaceChildren();
       let highlightedRow = null;
@@ -3013,7 +2768,6 @@
       state.infoReturnTo = returnTo;
       if (returnTo !== 'pause') {
         AudioSys.stopBgm();
-        stopBonusRound();
       }
       state.mode = 'info';
       document.body.classList.remove('cover-mode');
@@ -3023,7 +2777,6 @@
       overlayResult.classList.add('hidden');
       overlayRanking.classList.add('hidden');
       overlayPause.classList.add('hidden');
-      document.getElementById('overlayBonus').classList.add('hidden');
       overlayInfo.classList.remove('hidden');
     }
 
@@ -3048,7 +2801,6 @@
 
     function showCover() {
       AudioSys.stopBgm();
-      stopBonusRound();
       state.mode = 'title';
       setModalUi(false);
       document.body.classList.add('cover-mode');
@@ -3056,7 +2808,6 @@
       overlayRanking.classList.add('hidden');
       overlayInfo.classList.add('hidden');
       overlayPause.classList.add('hidden');
-      document.getElementById('overlayBonus').classList.add('hidden');
       overlayStart.classList.add('hidden');
       overlayCover.classList.remove('hidden');
       updateHud();
@@ -3064,7 +2815,6 @@
 
     function showCharSelect() {
       AudioSys.stopBgm();
-      stopBonusRound();
       state.mode = 'title';
       setModalUi(false);
       document.body.classList.remove('cover-mode');
@@ -3073,7 +2823,6 @@
       overlayRanking.classList.add('hidden');
       overlayInfo.classList.add('hidden');
       overlayPause.classList.add('hidden');
-      document.getElementById('overlayBonus').classList.add('hidden');
       overlayStart.classList.remove('hidden');
       updateHud();
     }
@@ -4314,7 +4063,6 @@
 
     window.addEventListener('keydown', (e) => {
       const t = e.target;
-      if (state.mode === 'bonus') return;
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) {
         if (e.key === 'Escape') t.blur();
         return;
@@ -4417,89 +4165,6 @@
         });
         updateHud();
       });
-    });
-
-    // ---------------------------------------------------------
-    // 11b. Bonus Round Link: 탕여우의 작은 식당
-    // ---------------------------------------------------------
-    const BONUS_GAME_URL = 'https://odumokgol.github.io/tangyeou-arcade/restaurant/';
-    const overlayBonus = document.getElementById('overlayBonus');
-    const bonusFrame = document.getElementById('bonusFrame');
-    const bonusFrameLoader = document.getElementById('bonusFrameLoader');
-    const bonusLoaderText = document.getElementById('bonusLoaderText');
-    const bonusOpenExternal = document.getElementById('bonusOpenExternal');
-    const btnBonusExit = document.getElementById('btnBonusExit');
-
-    let bonusCallback = null;
-    let bonusReturnTo = 'cover';
-    let bonusLoadTimer = null;
-
-    bonusOpenExternal.href = BONUS_GAME_URL;
-
-    bonusFrame.addEventListener('load', () => {
-      if (state.mode !== 'bonus') return;
-      if (bonusFrame.getAttribute('src') === 'about:blank') return;
-      if (bonusLoadTimer) {
-        clearTimeout(bonusLoadTimer);
-        bonusLoadTimer = null;
-      }
-      bonusFrameLoader.classList.add('hidden');
-    });
-
-    function stopBonusRound() {
-      if (bonusLoadTimer) {
-        clearTimeout(bonusLoadTimer);
-        bonusLoadTimer = null;
-      }
-      bonusCallback = null;
-      document.body.classList.remove('bonus-mode');
-      overlayBonus.classList.add('hidden');
-      if (bonusFrame.getAttribute('src') && bonusFrame.getAttribute('src') !== 'about:blank') {
-        bonusFrame.setAttribute('src', 'about:blank');
-      }
-      bonusFrameLoader.classList.remove('hidden');
-      bonusLoaderText.textContent = '탕여우의 작은 식당을 여는 중…';
-    }
-
-    function startBonusRound(onComplete, returnTo = 'cover') {
-      stopBonusRound();
-      AudioSys.stopBgm();
-      state.mode = 'bonus';
-      bonusCallback = typeof onComplete === 'function' ? onComplete : null;
-      bonusReturnTo = returnTo;
-
-      document.body.classList.remove('cover-mode');
-      setModalUi(false);
-      document.body.classList.add('bonus-mode');
-      overlayCover.classList.add('hidden');
-      overlayStart.classList.add('hidden');
-      overlayResult.classList.add('hidden');
-      overlayRanking.classList.add('hidden');
-      overlayInfo.classList.add('hidden');
-      overlayPause.classList.add('hidden');
-
-      btnBonusExit.textContent = bonusCallback ? '다음 스테이지 →' : '← 돌아가기';
-      bonusLoaderText.textContent = '탕여우의 작은 식당을 여는 중…';
-      bonusFrameLoader.classList.remove('hidden');
-      overlayBonus.classList.remove('hidden');
-
-      bonusLoadTimer = setTimeout(() => {
-        if (state.mode === 'bonus') {
-          bonusLoaderText.textContent = '연결이 느리거나 차단되었어요. 아래 버튼으로 새 창에서 바로 열 수 있어요!';
-        }
-      }, 9000);
-
-      bonusFrame.setAttribute('src', BONUS_GAME_URL);
-    }
-
-    btnBonusExit.addEventListener('click', () => {
-      AudioSys.ensure();
-      const cb = bonusCallback;
-      const ret = bonusReturnTo;
-      stopBonusRound();
-      if (cb) cb();
-      else if (ret === 'charSelect') showCharSelect();
-      else showCover();
     });
 
     // ---------------------------------------------------------
@@ -4686,17 +4351,9 @@
       AudioSys.tone(480, 0.06, 'triangle', 0.08, 640);
       showCharSelect();
     });
-    document.getElementById('btnCoverBonus').addEventListener('click', () => {
-      AudioSys.ensure();
-      startBonusRound(null, 'cover');
-    });
     document.getElementById('btnBackCover').addEventListener('click', () => {
       AudioSys.ensure();
       showCover();
-    });
-    document.getElementById('btnBonusTitle').addEventListener('click', () => {
-      AudioSys.ensure();
-      startBonusRound(null, 'charSelect');
     });
     document.getElementById('btnShareCard').addEventListener('click', () => {
       AudioSys.ensure();
