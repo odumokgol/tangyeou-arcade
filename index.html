@@ -120,6 +120,11 @@
       align-items: center;
       gap: 2px;
       font-size: 14px;
+      white-space: nowrap;
+    }
+    @media (max-width: 410px) {
+      .hud-group { gap: 7px; }
+      .lives-row { font-size: 12px; gap: 1px; }
     }
 
     .hud-actions {
@@ -1281,7 +1286,7 @@
             <a id="linkCoverInstagram" class="ig-pill-link" href="https://www.instagram.com/kkittungtang/" target="_blank" rel="noopener noreferrer" aria-label="끼뚱탕 공식 인스타그램 @kkittungtang 새 창 열기">📸 @kkittungtang</a>
             <button id="btnCoverInfo" class="info-pill-btn" type="button">ℹ️ 개발자 정보</button>
           </div>
-          <span class="cover-credit">@kkittungtang · KKITTUNGTANG STUDIO · v1.9</span>
+          <span class="cover-credit">@kkittungtang · KKITTUNGTANG STUDIO · v1.10</span>
         </div>
       </section>
 
@@ -1338,6 +1343,7 @@
           </div>
           <img id="resultImg" alt="캐릭터" />
           <h2 id="resultTitle" style="margin:0; font-size:22px; font-weight:900; color:#fff4e4;">스테이지 클리어!</h2>
+          <div id="resultLifeBadge" style="display:none; font-size:12px; font-weight:900; color:#ffd7e7; background:rgba(255,143,184,0.2); border:1px solid rgba(255,143,184,0.55); border-radius:99px; padding:3px 11px;"></div>
           <div id="resultQuote" class="comic-quote">“아무튼 지켰으면 된 거지 뭐 ☺️”</div>
           <div class="result-stats">
             <div class="r-box"><div class="k">SCORE</div><div id="resScore" class="v">0</div></div>
@@ -1424,7 +1430,7 @@
           <dl class="info-dl">
             <div><dt>개발 · 제작</dt><dd>끼뚱탕 스튜디오 (KKITTUNGTANG STUDIO)</dd></div>
             <div><dt>오리지널 IP</dt><dd>끼뚱탕 — 끼여우 · 뚱따 · 탕여우</dd></div>
-            <div><dt>게임 버전</dt><dd>탕여우 도장깨기! v1.9 (10단계 · HTML5 Canvas · Web Audio)</dd></div>
+            <div><dt>게임 버전</dt><dd>탕여우 도장깨기! v1.10 (10단계 · HTML5 Canvas · Web Audio)</dd></div>
             <div><dt>공식 인스타</dt><dd>@kkittungtang</dd></div>
           </dl>
           <a class="ig-btn" style="width:100%; min-height:46px; font-size:13px;" href="https://www.instagram.com/kkittungtang/" target="_blank" rel="noopener noreferrer">
@@ -2337,6 +2343,7 @@
       lastEndKind: 'gameOver',
       infoReturnTo: 'cover',
       lives: 3,
+      lastLifeGained: false,
       combo: 0,
       comboTimer: 0,
       feverTimer: 0,
@@ -2442,6 +2449,7 @@
       const rem = state.stage ? state.stage.items.filter(i => !i.collected).length : 0;
       elLeft.textContent = rem;
       elLives.textContent = state.lives > 0 ? '❤️'.repeat(Math.min(state.lives, 5)) : '💔';
+      elLives.setAttribute('aria-label', `남은 하트 ${Math.min(state.lives, 5)}개`);
       elBest.textContent = `BEST ${state.bestScore.toLocaleString()}`;
       const ch = CHARACTERS[state.charId];
       elPassiveLabel.textContent = state.shield > 0 ? '🐤 방어 ON' : (state.feverTimer > 0 ? '✨ FEVER!' : ch.gaugeName);
@@ -2505,6 +2513,7 @@
       AudioSys.ensure();
       state.score = 0;
       state.lives = 3;
+      state.lastLifeGained = false;
       state.stageIdx = 0;
       state.combo = 0;
       state.comboTimer = 0;
@@ -2556,6 +2565,7 @@
       const rImg = document.getElementById('resultImg');
       const rTitle = document.getElementById('resultTitle');
       const rQuote = document.getElementById('resultQuote');
+      const rLifeBadge = document.getElementById('resultLifeBadge');
       const btnP = document.getElementById('btnResultPrimary');
       const btnS = document.getElementById('btnResultSecondary');
 
@@ -2576,6 +2586,10 @@
         stampNum.textContent = `${state.stageIdx + 1}/${TOTAL_STAGES}`;
         rImg.src = SPRITES_DATA[ch.clear];
         rTitle.textContent = `${state.stageIdx + 1}단계 도장 쾅!`;
+        rLifeBadge.style.display = 'inline-flex';
+        rLifeBadge.textContent = state.lastLifeGained
+          ? `❤️ 하트 +1! (${state.lives}/5)`
+          : `❤️ 하트 MAX (${state.lives}/5)`;
         rQuote.textContent = ch.winQuotes[Math.floor(Math.random() * ch.winQuotes.length)];
         btnP.textContent = `다음 스테이지 (${state.stageIdx + 2}/${TOTAL_STAGES}) →`;
         btnP.onclick = () => {
@@ -2590,6 +2604,7 @@
         setModalUi(true);
         resultCard.classList.add('is-compact');
         resultBrandBar.style.display = 'flex';
+        rLifeBadge.style.display = 'none';
         if (isVictory) {
           stampEl.style.display = 'flex';
           stampEl.style.borderColor = '#ffd452';
@@ -3387,8 +3402,12 @@
         AudioSys.sfxClear();
         state.score += 500 + state.lives * 100;
         if (state.score > state.bestScore) state.bestScore = state.score;
+        const gainedLife = state.lives < 5;
+        if (gainedLife) state.lives = Math.min(5, state.lives + 1);
+        state.lastLifeGained = gainedLife;
         burst(W / 2, H / 2 - 40, '#ffd452', 26, 170);
         burst(W / 2, H / 2 - 40, '#ff8fb8', 22, 150);
+        if (gainedLife) showPopup(W / 2, H / 2 - 58, '❤️ +1', '#ff8fb8', 1.25);
         if (state.stageIdx >= TOTAL_STAGES - 1) showResult('victory');
         else showResult('stageClear');
       }
