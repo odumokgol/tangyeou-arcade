@@ -1189,9 +1189,62 @@
       font-weight: 700;
       text-decoration: none;
     }
+    .rank-reset-btn {
+      min-height: 32px;
+      padding: 4px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 107, 107, 0.45);
+      background: rgba(255, 107, 107, 0.12);
+      color: #ffc2c2;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .rank-reset-btn:active { transform: scale(0.95); }
+    .rank-reset-confirm {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 107, 107, 0.55);
+      background: rgba(70, 20, 30, 0.55);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #ffd8d8;
+    }
+    .rank-reset-confirm[hidden] { display: none; }
+    .rank-reset-confirm-btns {
+      display: flex;
+      gap: 6px;
+    }
+    .rank-reset-yes {
+      flex: 1;
+      min-height: 34px;
+      border-radius: 9px;
+      border: none;
+      background: #e03152;
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .rank-reset-no {
+      flex: 1;
+      min-height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(24, 34, 54, 0.92);
+      color: #dce9fa;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
     .gh-link:focus-visible, .ig-btn:focus-visible, .ig-pill-link:focus-visible,
     .info-pill-btn:focus-visible, .info-link-btn:focus-visible,
-    .rank-chip:focus-visible {
+    .rank-chip:focus-visible, .rank-reset-btn:focus-visible,
+    .rank-reset-yes:focus-visible, .rank-reset-no:focus-visible {
       outline: 2px solid var(--cyan);
       outline-offset: 2px;
     }
@@ -1286,7 +1339,7 @@
             <a id="linkCoverInstagram" class="ig-pill-link" href="https://www.instagram.com/kkittungtang/" target="_blank" rel="noopener noreferrer" aria-label="끼뚱탕 공식 인스타그램 @kkittungtang 새 창 열기">📸 @kkittungtang</a>
             <button id="btnCoverInfo" class="info-pill-btn" type="button">ℹ️ 개발자 정보</button>
           </div>
-          <span class="cover-credit">@kkittungtang · KKITTUNGTANG STUDIO · v1.12</span>
+          <span class="cover-credit">@kkittungtang · KKITTUNGTANG STUDIO · v1.13</span>
         </div>
       </section>
 
@@ -1406,6 +1459,14 @@
             <button id="btnRankHome" class="secondary-btn" type="button" style="flex:1; padding:8px 8px; font-size:12px;">🏠 표지 화면으로</button>
           </div>
           <button id="btnRankShare" class="secondary-btn" type="button" style="width:100%; border-color:#ff8fb8; color:#ffd7e7; display:none; justify-content:center;">📸 내 기록 카드 PNG 저장</button>
+          <button id="btnRankReset" class="rank-reset-btn" type="button">🗑 스코어 초기화</button>
+          <div id="rankResetConfirm" class="rank-reset-confirm" role="alertdialog" aria-label="스코어 초기화 확인" hidden>
+            <span>최고 점수와 순위표 기록을 모두 0으로 초기화할까요?</span>
+            <div class="rank-reset-confirm-btns">
+              <button id="btnRankResetCancel" class="rank-reset-no" type="button">취소</button>
+              <button id="btnRankResetConfirm" class="rank-reset-yes" type="button">초기화</button>
+            </div>
+          </div>
 
           <div class="modal-brand-bar">
             <a class="ig-btn" href="https://www.instagram.com/kkittungtang/" target="_blank" rel="noopener noreferrer">📸 끼뚱탕 인스타 @kkittungtang ↗</a>
@@ -1430,7 +1491,7 @@
           <dl class="info-dl">
             <div><dt>개발 · 제작</dt><dd>끼뚱탕 스튜디오 (KKITTUNGTANG STUDIO)</dd></div>
             <div><dt>오리지널 IP</dt><dd>끼뚱탕 — 끼여우 · 뚱따 · 탕여우</dd></div>
-            <div><dt>게임 버전</dt><dd>탕여우 도장깨기! v1.12 (10단계 · HTML5 Canvas · Web Audio)</dd></div>
+            <div><dt>게임 버전</dt><dd>탕여우 도장깨기! v1.13 (10단계 · HTML5 Canvas · Web Audio)</dd></div>
             <div><dt>공식 인스타</dt><dd>@kkittungtang</dd></div>
           </dl>
           <a class="ig-btn" style="width:100%; min-height:46px; font-size:13px;" href="https://www.instagram.com/kkittungtang/" target="_blank" rel="noopener noreferrer">
@@ -2298,16 +2359,31 @@
       }
       return out;
     }
+    const SAVE_KEY = 'kkitungtang_arcade_v2';
     function loadSave() {
       try {
-        const raw = localStorage.getItem('kkitungtang_arcade_v1');
+        const raw = localStorage.getItem(SAVE_KEY);
         if (raw) return JSON.parse(raw);
+        // One-time v1 -> v2 reset: clear old scores & rankings, keep earned stamps & last player name
+        const oldRaw = localStorage.getItem('kkitungtang_arcade_v1');
+        if (oldRaw) {
+          const old = JSON.parse(oldRaw);
+          const fresh = {
+            bestScore: 0,
+            stamps: normalizeStamps(old && old.stamps),
+            lastPlayerName: (old && typeof old.lastPlayerName === 'string') ? old.lastPlayerName.replace(/\s+/g, ' ').trim().slice(0, 10) : '',
+            rankings: []
+          };
+          localStorage.setItem(SAVE_KEY, JSON.stringify(fresh));
+          localStorage.removeItem('kkitungtang_arcade_v1');
+          return fresh;
+        }
       } catch (e) {}
       return { bestScore: 0, stamps: Array(TOTAL_STAGES).fill(false), lastPlayerName: '', rankings: [] };
     }
     function writeSave() {
       try {
-        localStorage.setItem('kkitungtang_arcade_v1', JSON.stringify({
+        localStorage.setItem(SAVE_KEY, JSON.stringify({
           bestScore: state.bestScore,
           stamps: state.stamps,
           lastPlayerName: state.lastPlayerName,
@@ -2424,6 +2500,8 @@
     const rankTableBody = document.getElementById('rankTableBody');
     const rankMySummary = document.getElementById('rankMySummary');
     const btnRankShare = document.getElementById('btnRankShare');
+    const btnRankReset = document.getElementById('btnRankReset');
+    const rankResetConfirm = document.getElementById('rankResetConfirm');
 
     function setModalUi(active) {
       document.body.classList.toggle('modal-ui', !!active);
@@ -2761,6 +2839,8 @@
       }
 
       btnRankShare.style.display = fromRunEnd ? 'inline-flex' : 'none';
+      rankResetConfirm.hidden = true;
+      btnRankReset.style.display = (state.rankings.length > 0 || state.bestScore > 0) ? 'inline-flex' : 'none';
       overlayRanking.classList.remove('hidden');
       if (highlightedRow) {
         setTimeout(() => highlightedRow.scrollIntoView({ block: 'nearest' }), 40);
@@ -4548,6 +4628,26 @@
     btnRankShare.addEventListener('click', () => {
       AudioSys.ensure();
       generateShareCard();
+    });
+    btnRankReset.addEventListener('click', () => {
+      AudioSys.ensure();
+      rankResetConfirm.hidden = false;
+    });
+    document.getElementById('btnRankResetCancel').addEventListener('click', () => {
+      AudioSys.ensure();
+      rankResetConfirm.hidden = true;
+    });
+    document.getElementById('btnRankResetConfirm').addEventListener('click', () => {
+      AudioSys.ensure();
+      state.score = 0;
+      state.bestScore = 0;
+      state.rankings = [];
+      state.lastRecordedId = null;
+      state.runRecorded = false;
+      writeSave();
+      updateHud();
+      showRanking({ fromRunEnd: false, highlightId: null });
+      rankingSub.textContent = '✅ 스코어와 순위표가 초기화되었어요!';
     });
     document.getElementById('btnRankInfo').addEventListener('click', () => {
       AudioSys.ensure();
