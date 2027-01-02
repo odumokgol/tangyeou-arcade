@@ -8,12 +8,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="탕여우의 팬트리 소탕작전! — 끼뚱탕 레트로 아케이드" />
   <meta property="og:description" content="사다리 타고 체리·포도·호빵을 모아 팬트리 10단계를 정복하세요! 고전 너구리 × 버거타임 슬랩스틱 액션" />
-  <meta property="og:image" content="https://tangyeou-arcade.vercel.app/cover.jpg?v=1.14" />
+  <meta property="og:image" content="https://tangyeou-arcade.vercel.app/cover.jpg?v=1.15" />
   <meta property="og:url" content="https://tangyeou-arcade.vercel.app" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="탕여우의 팬트리 소탕작전! — 끼뚱탕 레트로 아케이드" />
   <meta name="twitter:description" content="사다리 타고 체리·포도·호빵을 모아 팬트리 10단계를 정복하세요!" />
-  <meta name="twitter:image" content="https://tangyeou-arcade.vercel.app/cover.jpg?v=1.14" />
+  <meta name="twitter:image" content="https://tangyeou-arcade.vercel.app/cover.jpg?v=1.15" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🍒</text></svg>" />
   <style>
@@ -618,26 +618,37 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 16px 16px;
-      background: linear-gradient(180deg, #4a2f35 0%, #5c3f49 32%, #6d463a 74%, #5c3a2d 100%);
+      gap: 6px;
+      padding: 12px 0 14px;
+      background: linear-gradient(180deg, #4f353b 0%, #5c3f49 26%, #6d463a 76%, #5c3a2d 100%);
     }
     .cover-overlay.hidden { display: none; }
 
-    .cover-art {
-      position: absolute;
-      inset: 0;
+    .cover-art-wrap {
+      position: relative;
+      z-index: 1;
+      flex: 1 1 auto;
+      min-height: 0;
       width: 100%;
-      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .cover-art {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 100%;
       object-fit: contain;
-      object-position: center center;
-      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 4%, #000 95%, transparent 100%);
-      mask-image: linear-gradient(180deg, transparent 0%, #000 4%, #000 95%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 7%, #000 92%, transparent 100%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 7%, #000 92%, transparent 100%);
       animation: coverBreath 14s ease-in-out infinite alternate;
       pointer-events: none;
     }
     @keyframes coverBreath {
       from { transform: scale(1.0); }
-      to { transform: scale(1.028); }
+      to { transform: scale(1.022); }
     }
     @media (prefers-reduced-motion: reduce) {
       .cover-art, .cover-start-btn, .cover-spark { animation: none !important; }
@@ -646,22 +657,35 @@
     .cover-scrim-top {
       position: absolute;
       top: 0; left: 0; right: 0;
-      height: 30%;
-      background: linear-gradient(180deg, rgba(42, 24, 30, 0.72) 0%, rgba(42, 24, 30, 0.34) 58%, rgba(42, 24, 30, 0) 100%);
+      height: 12%;
+      background: linear-gradient(180deg, rgba(42, 24, 30, 0.45) 0%, rgba(42, 24, 30, 0) 100%);
       pointer-events: none;
     }
     .cover-scrim-bot {
       position: absolute;
       bottom: 0; left: 0; right: 0;
-      height: 29%;
-      background: linear-gradient(0deg, rgba(48, 27, 20, 0.84) 0%, rgba(48, 27, 20, 0.44) 58%, rgba(48, 27, 20, 0) 100%);
+      height: 22%;
+      background: linear-gradient(0deg, rgba(48, 27, 20, 0.68) 0%, rgba(48, 27, 20, 0) 100%);
       pointer-events: none;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
     }
 
     .cover-topbar {
       position: relative;
       z-index: 2;
       width: 100%;
+      flex-shrink: 0;
+      padding: 0 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -743,11 +767,12 @@
       z-index: 2;
       width: 100%;
       max-width: 316px;
+      flex-shrink: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 8px;
-      margin-top: auto;
+      margin-top: 0;
     }
     .cover-start-btn {
       width: 100%;
@@ -1336,23 +1361,25 @@
 
       <!-- Full-bleed Illustrated Cover / Opening Page -->
       <section id="overlayCover" class="cover-overlay" role="dialog" aria-modal="true" aria-labelledby="coverLogo">
-        <img id="coverArtImg" class="cover-art" src="./cover.webp?v=1.14" alt="별빛 창문이 있는 아늑한 나무 팬트리에서 끼여우, 탕여우, 뚱따가 파란 사다리·체리·포도·호빵과 함께 웃는 표지 일러스트" />
         <div class="cover-scrim-top"></div>
         <div class="cover-scrim-bot"></div>
-        <span class="cover-spark" style="top:18%; left:14%; animation-delay:0.2s;"></span>
-        <span class="cover-spark" style="top:24%; right:12%; animation-delay:1.1s; width:5px; height:5px;"></span>
-        <span class="cover-spark" style="top:14%; right:28%; animation-delay:1.9s; width:4px; height:4px;"></span>
-        <span class="cover-spark" style="top:34%; left:68%; animation-delay:0.7s; width:5px; height:5px;"></span>
+        <span class="cover-spark" style="top:16%; left:10%; animation-delay:0.2s;"></span>
+        <span class="cover-spark" style="top:22%; right:10%; animation-delay:1.1s; width:5px; height:5px;"></span>
+        <span class="cover-spark" style="top:12%; right:26%; animation-delay:1.9s; width:4px; height:4px;"></span>
 
         <div class="cover-topbar">
           <div id="coverRecord" class="cover-record">★ 0/10 · BEST 0</div>
           <button id="btnCoverSound" class="icon-btn" type="button" aria-label="소리 켜기 또는 끄기">🔊</button>
         </div>
 
-        <div class="cover-hero-text">
+        <div class="cover-hero-text sr-only">
           <span class="cover-pill">KKITTUNGTANG · RETRO ARCADE</span>
-          <h1 id="coverLogo" class="cover-logo">탕여우의<br />팬트리 소탕작전!</h1>
-          <p class="cover-sub">끼여우 · 탕여우 · 뚱따의 10단계 대모험 🍒</p>
+          <h1 id="coverLogo" class="cover-logo">탕여우의 팬트리 소탕작전!</h1>
+          <p class="cover-sub">끼여우 · 탕여우 · 뚱따의 10단계 대모험</p>
+        </div>
+
+        <div class="cover-art-wrap">
+          <img id="coverArtImg" class="cover-art" src="./cover.webp?v=1.15" alt="탕여우의 팬트리 소탕작전! 끼여우 · 탕여우 · 뚱따의 10단계 대모험 표지 일러스트" />
         </div>
 
         <div class="cover-bottom">
@@ -1368,7 +1395,7 @@
             <a id="linkCoverInstagram" class="ig-pill-link" href="https://www.instagram.com/kkittungtang/" target="_blank" rel="noopener noreferrer" aria-label="끼뚱탕 공식 인스타그램 @kkittungtang 새 창 열기">📸 @kkittungtang</a>
             <button id="btnCoverInfo" class="info-pill-btn" type="button">ℹ️ 개발자 정보</button>
           </div>
-          <span class="cover-credit">@kkittungtang · KKITTUNGTANG STUDIO · v1.14</span>
+          <span class="cover-credit">@kkittungtang · KKITTUNGTANG STUDIO · v1.15</span>
         </div>
       </section>
 
@@ -1520,7 +1547,7 @@
           <dl class="info-dl">
             <div><dt>개발 · 제작</dt><dd>끼뚱탕 스튜디오 (KKITTUNGTANG STUDIO)</dd></div>
             <div><dt>오리지널 IP</dt><dd>끼뚱탕 — 끼여우 · 뚱따 · 탕여우</dd></div>
-            <div><dt>게임 버전</dt><dd>탕여우의 팬트리 소탕작전! v1.14 (10단계 · HTML5 Canvas · Web Audio)</dd></div>
+            <div><dt>게임 버전</dt><dd>탕여우의 팬트리 소탕작전! v1.15 (10단계 · HTML5 Canvas · Web Audio)</dd></div>
             <div><dt>공식 인스타</dt><dd>@kkittungtang</dd></div>
           </dl>
           <a class="ig-btn" style="width:100%; min-height:46px; font-size:13px;" href="https://www.instagram.com/kkittungtang/" target="_blank" rel="noopener noreferrer">
