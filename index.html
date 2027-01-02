@@ -1295,6 +1295,451 @@
       font-weight: 800;
       cursor: pointer;
     }
+    /* v1.16 Neon-Glossy Ranking & Character Select Theme */
+    body.fancy-modal .hud,
+    body.fancy-modal .sub-hud,
+    body.fancy-modal .controls-bar {
+      display: none;
+    }
+    body.fancy-modal .stage-wrap {
+      border-radius: 20px;
+      border-color: rgba(123, 210, 240, 0.42);
+      box-shadow: 0 0 0 1px rgba(255, 143, 184, 0.2) inset, 0 16px 40px rgba(0, 0, 0, 0.72);
+    }
+
+    .overlay.arcade-scene {
+      justify-content: flex-start;
+      padding: 14px 14px 18px;
+      gap: 10px;
+      background-color: #161830;
+      background-image:
+        radial-gradient(circle at 50% 24%, rgba(62, 54, 128, 0.45) 0%, rgba(20, 22, 46, 0.84) 55%, rgba(12, 14, 30, 0.96) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 844' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23191936'/%3E%3Cstop offset='.55' stop-color='%231c2240'/%3E%3Cstop offset='1' stop-color='%23141328'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='390' height='844' fill='url(%23bg)'/%3E%3Cpath d='M-10 38 Q195 102 400 38' stroke='%23535b88' stroke-width='2' fill='none' opacity='.55'/%3E%3Cg opacity='.5'%3E%3Cpolygon points='12,46 42,56 22,82' fill='%23ff8fb8'/%3E%3Cpolygon points='54,59 84,67 66,92' fill='%2372d6f0'/%3E%3Cpolygon points='96,70 126,75 110,100' fill='%23ffd46b'/%3E%3Cpolygon points='138,77 168,79 154,104' fill='%23ff8fa3'/%3E%3Cpolygon points='222,79 252,77 236,104' fill='%2372d6f0'/%3E%3Cpolygon points='264,75 294,70 280,100' fill='%23ffd46b'/%3E%3Cpolygon points='306,67 336,59 324,92' fill='%23ff8fb8'/%3E%3Cpolygon points='348,56 378,46 368,82' fill='%2372d6f0'/%3E%3C/g%3E%3Cg opacity='.24'%3E%3Crect x='26' y='215' width='338' height='8' rx='4' fill='%2348b5cf'/%3E%3Crect x='14' y='305' width='150' height='8' rx='4' fill='%23f28ab8'/%3E%3Crect x='226' y='305' width='150' height='8' rx='4' fill='%23f28ab8'/%3E%3Crect x='14' y='440' width='362' height='8' rx='4' fill='%2348b5cf'/%3E%3Crect x='76' y='223' width='6' height='82' fill='%236ea8c8'/%3E%3Crect x='98' y='223' width='6' height='82' fill='%236ea8c8'/%3E%3Crect x='76' y='244' width='28' height='4' fill='%236ea8c8'/%3E%3Crect x='76' y='268' width='28' height='4' fill='%236ea8c8'/%3E%3Crect x='286' y='223' width='6' height='82' fill='%236ea8c8'/%3E%3Crect x='308' y='223' width='6' height='82' fill='%236ea8c8'/%3E%3Crect x='286' y='244' width='28' height='4' fill='%236ea8c8'/%3E%3Crect x='286' y='268' width='28' height='4' fill='%236ea8c8'/%3E%3Crect x='38' y='585' width='6' height='115' fill='%236ea8c8'/%3E%3Crect x='58' y='585' width='6' height='115' fill='%236ea8c8'/%3E%3Crect x='38' y='612' width='26' height='4' fill='%236ea8c8'/%3E%3Crect x='38' y='642' width='26' height='4' fill='%236ea8c8'/%3E%3Crect x='38' y='672' width='26' height='4' fill='%236ea8c8'/%3E%3Crect x='324' y='585' width='6' height='115' fill='%236ea8c8'/%3E%3Crect x='344' y='585' width='6' height='115' fill='%236ea8c8'/%3E%3Crect x='324' y='612' width='26' height='4' fill='%236ea8c8'/%3E%3Crect x='324' y='642' width='26' height='4' fill='%236ea8c8'/%3E%3Crect x='324' y='672' width='26' height='4' fill='%236ea8c8'/%3E%3C/g%3E%3Cg opacity='.16' fill='%232e355e' stroke='%234b5486' stroke-width='1'%3E%3Crect x='0' y='700' width='390' height='144'/%3E%3Cpath d='M0 730h390M0 760h390M0 790h390M48 700v30M116 700v30M184 700v30M252 700v30M320 700v30M82 730v30M150 730v30M218 730v30M286 730v30M354 730v30M48 760v30M116 760v30M184 760v30M252 760v30M320 760v30'/%3E%3C/g%3E%3Cg fill='%23ffd86b' opacity='.75'%3E%3Cpath d='M48 164l3 9 9 3-9 3-3 9-3-9-9-3 9-3z'/%3E%3Cpath d='M336 146l2 7 7 2-7 2-2 7-2-7-7-2 7-2z'/%3E%3Ccircle cx='355' cy='102' r='2' fill='%23ff98c4'/%3E%3Ccircle cx='110' cy='135' r='1.8' fill='%2388e8ff'/%3E%3Ccircle cx='286' cy='580' r='2' fill='%23ffe394'/%3E%3Ccircle cx='44' cy='565' r='1.8' fill='%23ff98c4'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .scene-topbar {
+      position: relative;
+      width: 100%;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-shrink: 0;
+      margin-bottom: 2px;
+      padding: 0;
+    }
+    .neon-pill-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #fff3f8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      border: 1.5px solid transparent;
+      background:
+        linear-gradient(#1f2242, #1a1d39) padding-box,
+        linear-gradient(90deg, #ff7eb8 0%, #c87dff 50%, #4ee6f5 100%) border-box;
+      box-shadow: 0 0 14px rgba(105, 200, 255, 0.24), 0 0 10px rgba(255, 118, 178, 0.2);
+    }
+    .scene-top-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .scene-sound-btn {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      min-height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(155, 168, 222, 0.42);
+      background: rgba(34, 38, 72, 0.88);
+      color: #eef3ff;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .scene-sound-btn:active { transform: scale(0.92); }
+    .scene-best-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+    .scene-best-box small {
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #a9b4d8;
+    }
+    .scene-best-box span {
+      font-size: 13px;
+      font-weight: 900;
+      color: #fff6e8;
+    }
+
+    .scene-body {
+      width: 100%;
+      max-width: 360px;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: auto 0;
+    }
+
+    /* Glossy 3D Jelly Pill Primary CTA */
+    .jelly-btn {
+      position: relative;
+      width: 100%;
+      max-width: 266px;
+      min-height: 52px;
+      padding: 12px 24px;
+      border-radius: 99px;
+      border: 2px solid #ffb8d4;
+      background: linear-gradient(180deg, #ff8db6 0%, #f04f84 100%);
+      color: #fffdfd;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      text-shadow: 0 1px 3px rgba(110, 20, 52, 0.55);
+      box-shadow:
+        0 0 0 4px rgba(124, 92, 168, 0.32),
+        0 6px 0 #8d2952,
+        0 12px 26px rgba(240, 79, 132, 0.38),
+        inset 0 2px 1px rgba(255, 255, 255, 0.52);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .jelly-btn::before {
+      content: '';
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 5px;
+      height: 11px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.04));
+      pointer-events: none;
+    }
+    .jelly-btn:active {
+      transform: translateY(4px);
+      box-shadow:
+        0 0 0 4px rgba(124, 92, 168, 0.25),
+        0 2px 0 #8d2952,
+        0 6px 14px rgba(240, 79, 132, 0.28);
+    }
+
+    .scene-sub-row {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      max-width: 320px;
+      justify-content: center;
+    }
+    .pill-dark-btn,
+    .pill-home-btn {
+      flex: 1;
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .pill-dark-btn {
+      border: 1.5px solid rgba(152, 164, 218, 0.4);
+      background: linear-gradient(180deg, #2d325b 0%, #222647 100%);
+      color: #f0f4ff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+    }
+    .pill-home-btn {
+      border: 2px solid transparent;
+      background:
+        linear-gradient(180deg, #1b3850, #16293d) padding-box,
+        linear-gradient(90deg, #ffd466 0%, #6ce8f5 100%) border-box;
+      color: #fff6e6;
+      box-shadow: 0 0 12px rgba(96, 224, 245, 0.22), 0 3px 10px rgba(0, 0, 0, 0.3);
+    }
+    .pill-dark-btn:active, .pill-home-btn:active { transform: scale(0.95); }
+
+    /* Character Select v1.16 */
+    #overlayStart .scene-title-3d {
+      margin: 2px 0 0;
+      font-size: clamp(26px, 7.2vw, 31px);
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: #fff5f8;
+      -webkit-text-stroke: 1.3px #6d2240;
+      paint-order: stroke fill;
+      text-shadow:
+        0 2px 0 #d95d87,
+        0 4px 0 #7b2444,
+        0 8px 20px rgba(0, 0, 0, 0.55);
+      text-wrap: balance;
+    }
+    #overlayStart .game-subtitle {
+      font-size: 12px;
+      font-weight: 700;
+      color: #e4ebf8;
+      max-width: 310px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+    }
+    #overlayStart .char-grid {
+      gap: 9px;
+      max-width: 356px;
+      margin-top: 4px;
+    }
+    #overlayStart .char-card {
+      padding: 12px 5px 11px;
+      gap: 6px;
+      border-radius: 16px;
+      border: 1.8px solid rgba(132, 148, 206, 0.34);
+      background: linear-gradient(180deg, rgba(44, 48, 86, 0.88) 0%, rgba(28, 32, 60, 0.94) 100%);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+    }
+    #overlayStart .char-card[data-char="ttungtta"] {
+      background: linear-gradient(180deg, rgba(32, 66, 98, 0.88) 0%, rgba(20, 40, 64, 0.94) 100%);
+    }
+    #overlayStart .char-card.selected {
+      transform: translateY(-4px);
+    }
+    #overlayStart .char-card.selected[data-char="tangyeou"] {
+      border-color: #ff7ab8;
+      background: linear-gradient(180deg, rgba(130, 56, 100, 0.82) 0%, rgba(56, 32, 68, 0.94) 100%);
+      box-shadow: 0 0 0 1.5px rgba(255, 198, 224, 0.5), 0 0 22px rgba(255, 112, 184, 0.55), 0 8px 20px rgba(0, 0, 0, 0.42);
+    }
+    #overlayStart .char-card.selected[data-char="kkiyeou"] {
+      border-color: #ff6b7a;
+      background: linear-gradient(180deg, rgba(126, 46, 62, 0.84) 0%, rgba(50, 28, 52, 0.94) 100%);
+      box-shadow: 0 0 0 1.5px rgba(255, 196, 202, 0.5), 0 0 22px rgba(255, 92, 112, 0.52), 0 8px 20px rgba(0, 0, 0, 0.42);
+    }
+    #overlayStart .char-card.selected[data-char="ttungtta"] {
+      border-color: #5fd0ff;
+      background: linear-gradient(180deg, rgba(36, 92, 134, 0.86) 0%, rgba(22, 46, 78, 0.94) 100%);
+      box-shadow: 0 0 0 1.5px rgba(196, 240, 255, 0.5), 0 0 22px rgba(82, 204, 255, 0.5), 0 8px 20px rgba(0, 0, 0, 0.42);
+    }
+    #overlayStart .char-card.selected::after {
+      content: '✦';
+      position: absolute;
+      top: 26px;
+      right: 6px;
+      font-size: 13px;
+      color: #ffe27c;
+      text-shadow: 0 0 8px rgba(255, 212, 82, 0.9);
+      pointer-events: none;
+    }
+    #overlayStart .char-card img {
+      width: 68px;
+      height: 92px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.38));
+    }
+    #overlayStart .char-name {
+      font-size: 13.5px;
+      font-weight: 900;
+      order: -1;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    }
+    #overlayStart .char-card[data-char="tangyeou"] .char-name { color: #ffbdd8; }
+    #overlayStart .char-card[data-char="kkiyeou"] .char-name { color: #ffadaf; }
+    #overlayStart .char-card[data-char="ttungtta"] .char-name { color: #a8e2ff; }
+    .perk-pills {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      width: 100%;
+    }
+    .perk-pill {
+      display: inline-block;
+      max-width: 100%;
+      padding: 3px 8px;
+      border-radius: 99px;
+      font-size: 9.8px;
+      font-weight: 800;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .perk-pill.gold {
+      background: linear-gradient(180deg, #ffe08a, #f2be54);
+      color: #4b2b10;
+    }
+    .perk-pill.pink {
+      background: linear-gradient(180deg, #ffd1e2, #f5adc7);
+      color: #5b1d36;
+    }
+    .perk-pill.plum {
+      background: rgba(114, 58, 76, 0.85);
+      color: #ffe8ee;
+      border: 1px solid rgba(255, 168, 188, 0.28);
+    }
+    .perk-pill.sky {
+      background: rgba(48, 86, 124, 0.88);
+      color: #e2f5ff;
+      border: 1px solid rgba(132, 212, 255, 0.28);
+    }
+    #overlayStart .mini-legend { display: none; }
+
+    /* Ranking Leaderboard v1.16 */
+    .rank-neon-frame {
+      width: 100%;
+      max-width: 356px;
+      padding: 15px 13px 14px;
+      border-radius: 20px;
+      border: 2.5px solid transparent;
+      background:
+        linear-gradient(180deg, rgba(22, 30, 56, 0.94), rgba(16, 22, 42, 0.96)) padding-box,
+        linear-gradient(135deg, #ffe07d 0%, #52e0f5 52%, #ffd46b 100%) border-box;
+      box-shadow:
+        0 0 0 1px rgba(108, 224, 245, 0.25) inset,
+        0 0 26px rgba(72, 206, 240, 0.26),
+        0 14px 32px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    #rankingTitle {
+      margin: 0;
+      font-size: clamp(20px, 5.6vw, 23px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(180deg, #fff5dc 0%, #ffb4a8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 0 rgba(90, 26, 46, 0.85));
+    }
+    #overlayRanking .rank-table-wrap {
+      border-radius: 13px;
+      border: 1.5px solid rgba(90, 208, 238, 0.42);
+      background: rgba(15, 22, 42, 0.9);
+      box-shadow: inset 0 0 18px rgba(48, 130, 178, 0.14);
+      max-height: 264px;
+    }
+    #overlayRanking table.rank-table thead th {
+      background: linear-gradient(180deg, rgba(44, 62, 102, 0.96), rgba(32, 46, 80, 0.96));
+      color: #d2e4fc;
+      font-size: 11px;
+      padding: 8px 8px;
+      border-bottom: 1px solid rgba(90, 208, 238, 0.35);
+    }
+    .rank-empty-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px 12px 20px;
+    }
+    .rank-empty-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: left;
+    }
+    .rank-empty-sprite {
+      position: relative;
+      width: 58px;
+      height: 76px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .rank-empty-sprite img {
+      width: 56px;
+      height: 74px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 10px rgba(255, 200, 108, 0.35));
+    }
+    .rank-empty-sprite::before {
+      content: '✦';
+      position: absolute;
+      top: 0;
+      right: -2px;
+      font-size: 13px;
+      color: #ffe27c;
+      text-shadow: 0 0 8px rgba(255, 212, 82, 0.9);
+    }
+    .rank-empty-msg {
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.5;
+      color: #eef3ff;
+      word-break: keep-all;
+    }
+    .rank-empty-divider {
+      width: 82%;
+      height: 0;
+      border-top: 2px dashed rgba(240, 198, 120, 0.48);
+    }
+    .scene-footer-pills {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .scene-footer-pills .ig-btn,
+    .scene-footer-pills .info-link-btn {
+      border-radius: 99px;
+      min-height: 34px;
+      padding: 6px 12px;
+      font-size: 11px;
+      background: rgba(24, 30, 56, 0.88);
+      border: 1.5px solid rgba(152, 168, 218, 0.38);
+      color: #eef3ff;
+    }
+    .scene-footer-pills .ig-btn {
+      border-color: rgba(255, 143, 184, 0.5);
+    }
+
+    @media (min-width: 680px) {
+      #overlayStart .scene-body,
+      #overlayRanking .scene-body { max-width: 440px; gap: 16px; }
+      #overlayStart .char-grid { max-width: 430px; gap: 12px; }
+      #overlayStart .char-card { padding: 16px 8px 14px; }
+      #overlayStart .char-card img { width: 82px; height: 112px; }
+      #overlayRanking .rank-neon-frame { max-width: 440px; padding: 20px 18px 18px; }
+      #overlayRanking .rank-table-wrap { max-height: 380px; }
+    }
+
+    .scene-sound-btn:focus-visible, .jelly-btn:focus-visible,
+    .pill-dark-btn:focus-visible, .pill-home-btn:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
     .gh-link:focus-visible, .ig-btn:focus-visible, .ig-pill-link:focus-visible,
     .info-pill-btn:focus-visible, .info-link-btn:focus-visible,
     .rank-chip:focus-visible, .rank-reset-btn:focus-visible,
@@ -1395,51 +1840,62 @@
             <a id="linkCoverInstagram" class="ig-pill-link" href="https://www.instagram.com/kkittungtang/" target="_blank" rel="noopener noreferrer" aria-label="끼뚱탕 공식 인스타그램 @kkittungtang 새 창 열기">📸 @kkittungtang</a>
             <button id="btnCoverInfo" class="info-pill-btn" type="button">ℹ️ 개발자 정보</button>
           </div>
-          <span class="cover-credit">@kkittungtang · KKITTUNGTANG STUDIO · v1.15</span>
+          <span class="cover-credit">@kkittungtang · KKITTUNGTANG STUDIO · v1.16</span>
         </div>
       </section>
 
       <!-- Character Select Overlay -->
-      <section id="overlayStart" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="titleHeading">
-        <button id="btnBackCover" class="back-cover-btn" type="button">← 표지</button>
-        <span class="badge-title">CHARACTER SELECT</span>
-        <h2 id="titleHeading" class="game-title" style="font-size:24px;">함께 갈 여우를 골라주세요!</h2>
-        <p class="game-subtitle">
-          사다리 타고 체리·포도·호빵을 모아 팬트리 10단계를 정복하세요!<br />
-          고전 <b>너구리</b> × <b>버거타임</b> 스타일 슬랩스틱 액션 🍒
-        </p>
-
-        <div class="char-grid" id="charGrid" role="radiogroup" aria-label="캐릭터 선택">
-          <button class="char-card selected" type="button" data-char="tangyeou" role="radio" aria-checked="true">
-            <img id="selTangyeou" alt="탕여우" />
-            <span class="char-name">🩷 탕여우</span>
-            <span class="char-perk">간식 +20%<br />배빵빵 개그</span>
-          </button>
-          <button class="char-card" type="button" data-char="kkiyeou" role="radio" aria-checked="false">
-            <img id="selKkiyeou" alt="끼여우" />
-            <span class="char-name">❤️ 끼여우</span>
-            <span class="char-perk">고점프 · 스피드<br />리본 피버</span>
-          </button>
-          <button class="char-card" type="button" data-char="ttungtta" role="radio" aria-checked="false">
-            <img id="selTtungtta" alt="뚱따" />
-            <span class="char-name">🩵 뚱따</span>
-            <span class="char-perk">오리 턱받이<br />1회 방어막</span>
-          </button>
+      <section id="overlayStart" class="overlay arcade-scene hidden" role="dialog" aria-modal="true" aria-labelledby="titleHeading">
+        <div class="scene-topbar">
+          <span class="neon-pill-badge">CHARACTER SELECT</span>
+          <div class="scene-top-right">
+            <button id="btnStartSound" class="scene-sound-btn" type="button" aria-label="소리 켜기 또는 끄기">🔊</button>
+            <div class="scene-best-box">
+              <small>BEST</small>
+              <span id="startBestVal">0</span>
+            </div>
+          </div>
         </div>
 
-        <div style="display:flex; gap:8px; width:100%; max-width:280px; justify-content:center;">
-          <button id="btnStart" class="primary-btn" type="button" style="flex:1;">소탕작전 시작! 🍒</button>
-        </div>
-        <div style="display:flex; gap:6px; width:100%; max-width:260px;">
-          <button id="btnStartRank" class="secondary-btn" type="button" style="flex:1; font-size:12px; padding:7px 8px;">🏆 순위표</button>
-          <button id="btnStartInfo" class="secondary-btn" type="button" style="flex:1; font-size:12px; padding:7px 8px;">ℹ️ 개발자 · 인스타</button>
-        </div>
+        <div class="scene-body">
+          <h2 id="titleHeading" class="scene-title-3d">함께 갈 여우를<br />골라주세요!</h2>
+          <p class="game-subtitle">
+            사다리 타고 체리·포도·호빵을 모아 팬트리<br />10단계를 정복하세요! 🍒
+          </p>
 
-        <div class="mini-legend">
-          <span>🍒 체리/🍇 포도 수집</span>
-          <span>🟡 항아리 복불복</span>
-          <span>🥪 트레이 밟아 드롭</span>
-          <span>📌 압정·청소기 점프</span>
+          <div class="char-grid" id="charGrid" role="radiogroup" aria-label="캐릭터 선택">
+            <button class="char-card selected" type="button" data-char="tangyeou" role="radio" aria-checked="true">
+              <span class="char-name">🩷 탕여우</span>
+              <img id="selTangyeou" alt="탕여우" />
+              <div class="perk-pills">
+                <span class="perk-pill gold">간식 +20%</span>
+                <span class="perk-pill pink">배빵빵 개그</span>
+              </div>
+            </button>
+            <button class="char-card" type="button" data-char="kkiyeou" role="radio" aria-checked="false">
+              <span class="char-name">❤️ 끼여우</span>
+              <img id="selKkiyeou" alt="끼여우" />
+              <div class="perk-pills">
+                <span class="perk-pill plum">고점프 · 스피드</span>
+                <span class="perk-pill plum">리본 피버</span>
+              </div>
+            </button>
+            <button class="char-card" type="button" data-char="ttungtta" role="radio" aria-checked="false">
+              <span class="char-name">🩵 뚱따</span>
+              <img id="selTtungtta" alt="뚱따" />
+              <div class="perk-pills">
+                <span class="perk-pill sky">오리 턱받이</span>
+                <span class="perk-pill sky">1회 방어막</span>
+              </div>
+            </button>
+          </div>
+
+          <button id="btnStart" class="jelly-btn" type="button">소탕작전 시작! 🍒</button>
+
+          <div class="scene-sub-row">
+            <button id="btnStartRank" class="pill-dark-btn" type="button">🏆 순위표</button>
+            <button id="btnBackCover" class="pill-home-btn" type="button">🏠 처음으로</button>
+          </div>
         </div>
       </section>
 
@@ -1488,44 +1944,56 @@
       </section>
 
       <!-- Score Ranking Leaderboard Overlay -->
-      <section id="overlayRanking" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="rankingTitle">
-        <div class="clear-card rank-card">
-          <span class="badge-title">HALL OF FAME · HIGH SCORES</span>
-          <h2 id="rankingTitle" style="margin:0; font-size:21px; font-weight:900; color:#fff4e4;">🏆 팬트리 소탕작전 순위표</h2>
-          <p id="rankingSub" class="game-subtitle" style="font-size:11.5px;">기록을 확인하고 새 게임을 시작해 보세요!</p>
-
-          <div id="rankTableRegion" class="rank-table-wrap" tabindex="0" role="region" aria-labelledby="rankingTitle">
-            <table class="rank-table">
-              <thead>
-                <tr>
-                  <th scope="col">순위</th>
-                  <th scope="col">플레이어</th>
-                  <th scope="col">단계</th>
-                  <th scope="col" style="text-align:right;">스코어</th>
-                </tr>
-              </thead>
-              <tbody id="rankTableBody"></tbody>
-            </table>
+      <section id="overlayRanking" class="overlay arcade-scene hidden" role="dialog" aria-modal="true" aria-labelledby="rankingTitle">
+        <div class="scene-topbar">
+          <span class="neon-pill-badge">HALL OF FAME · HIGH SCORES</span>
+          <div class="scene-top-right">
+            <button id="btnRankSound" class="scene-sound-btn" type="button" aria-label="소리 켜기 또는 끄기">🔊</button>
+            <div class="scene-best-box">
+              <small>BEST</small>
+              <span id="rankBestVal">0</span>
+            </div>
           </div>
-          <div id="rankMySummary" class="comic-quote" style="width:100%; font-size:11.5px; display:none;"></div>
+        </div>
 
-          <button id="btnRankNewGame" class="primary-btn" type="button" style="max-width:none;">🍒 새 게임 시작하기!</button>
-          <div style="display:flex; gap:6px; width:100%; justify-content:center;">
-            <button id="btnRankPickChar" class="secondary-btn" type="button" style="flex:1; padding:8px 8px; font-size:12px;">👥 캐릭터 바꿔서 시작</button>
-            <button id="btnRankHome" class="secondary-btn" type="button" style="flex:1; padding:8px 8px; font-size:12px;">🏠 표지 화면으로</button>
-          </div>
-          <button id="btnRankShare" class="secondary-btn" type="button" style="width:100%; border-color:#ff8fb8; color:#ffd7e7; display:none; justify-content:center;">📸 내 기록 카드 PNG 저장</button>
-          <button id="btnRankReset" class="rank-reset-btn" type="button">🗑 스코어 초기화</button>
-          <div id="rankResetConfirm" class="rank-reset-confirm" role="alertdialog" aria-label="스코어 초기화 확인" hidden>
-            <span>최고 점수와 순위표 기록을 모두 0으로 초기화할까요?</span>
-            <div class="rank-reset-confirm-btns">
-              <button id="btnRankResetCancel" class="rank-reset-no" type="button">취소</button>
-              <button id="btnRankResetConfirm" class="rank-reset-yes" type="button">초기화</button>
+        <div class="scene-body">
+          <div class="rank-neon-frame">
+            <h2 id="rankingTitle">🏆 팬트리 소탕작전 순위표</h2>
+            <p id="rankingSub" class="game-subtitle" style="font-size:11.5px; color:#d9e5f8;">이 기기의 팬트리 소탕작전 명예의 전당 (TOP 10)</p>
+
+            <div id="rankTableRegion" class="rank-table-wrap" tabindex="0" role="region" aria-labelledby="rankingTitle">
+              <table class="rank-table">
+                <thead>
+                  <tr>
+                    <th scope="col">순위</th>
+                    <th scope="col">플레이어</th>
+                    <th scope="col">단계</th>
+                    <th scope="col" style="text-align:right;">스코어</th>
+                  </tr>
+                </thead>
+                <tbody id="rankTableBody"></tbody>
+              </table>
+            </div>
+            <div id="rankMySummary" class="comic-quote" style="width:100%; font-size:11.5px; display:none;"></div>
+
+            <button id="btnRankShare" class="secondary-btn" type="button" style="width:100%; border-color:#ff8fb8; color:#ffd7e7; display:none; justify-content:center; border-radius:99px;">📸 내 기록 카드 PNG 저장</button>
+            <button id="btnRankReset" class="rank-reset-btn" type="button">🗑 스코어 초기화</button>
+            <div id="rankResetConfirm" class="rank-reset-confirm" role="alertdialog" aria-label="스코어 초기화 확인" hidden>
+              <span>최고 점수와 순위표 기록을 모두 0으로 초기화할까요?</span>
+              <div class="rank-reset-confirm-btns">
+                <button id="btnRankResetCancel" class="rank-reset-no" type="button">취소</button>
+                <button id="btnRankResetConfirm" class="rank-reset-yes" type="button">초기화</button>
+              </div>
             </div>
           </div>
 
-          <div class="modal-brand-bar">
-            <a class="ig-btn" href="https://www.instagram.com/kkittungtang/" target="_blank" rel="noopener noreferrer">📸 끼뚱탕 인스타 @kkittungtang ↗</a>
+          <button id="btnRankNewGame" class="jelly-btn" type="button">소탕작전 시작! 🍒</button>
+          <div class="scene-sub-row">
+            <button id="btnRankPickChar" class="pill-dark-btn" type="button">👥 캐릭터 바꿔서 시작</button>
+            <button id="btnRankHome" class="pill-home-btn" type="button">🏠 처음으로</button>
+          </div>
+          <div class="scene-footer-pills">
+            <a class="ig-btn" href="https://www.instagram.com/kkittungtang/" target="_blank" rel="noopener noreferrer">📸 인스타 @kkittungtang</a>
             <button id="btnRankInfo" class="info-link-btn" type="button">ℹ️ 개발자 정보</button>
           </div>
         </div>
@@ -1547,7 +2015,7 @@
           <dl class="info-dl">
             <div><dt>개발 · 제작</dt><dd>끼뚱탕 스튜디오 (KKITTUNGTANG STUDIO)</dd></div>
             <div><dt>오리지널 IP</dt><dd>끼뚱탕 — 끼여우 · 뚱따 · 탕여우</dd></div>
-            <div><dt>게임 버전</dt><dd>탕여우의 팬트리 소탕작전! v1.15 (10단계 · HTML5 Canvas · Web Audio)</dd></div>
+            <div><dt>게임 버전</dt><dd>탕여우의 팬트리 소탕작전! v1.16 (10단계 · HTML5 Canvas · Web Audio)</dd></div>
             <div><dt>공식 인스타</dt><dd>@kkittungtang</dd></div>
           </dl>
           <a class="ig-btn" style="width:100%; min-height:46px; font-size:13px;" href="https://www.instagram.com/kkittungtang/" target="_blank" rel="noopener noreferrer">
@@ -2563,17 +3031,26 @@
       document.body.classList.toggle('modal-ui', !!active);
     }
 
+    function setFancyModal(active) {
+      document.body.classList.toggle('fancy-modal', !!active);
+    }
+
     function updateHud() {
       const earnedStamps = state.stamps.filter(Boolean).length;
+      const bestTxt = state.bestScore.toLocaleString();
       const coverRec = document.getElementById('coverRecord');
-      if (coverRec) coverRec.textContent = `★ ${earnedStamps}/${TOTAL_STAGES} · BEST ${state.bestScore.toLocaleString()}`;
+      if (coverRec) coverRec.textContent = `★ ${earnedStamps}/${TOTAL_STAGES} · BEST ${bestTxt}`;
+      const startBest = document.getElementById('startBestVal');
+      if (startBest) startBest.textContent = bestTxt;
+      const rankBest = document.getElementById('rankBestVal');
+      if (rankBest) rankBest.textContent = bestTxt;
       elScore.textContent = state.score.toLocaleString();
       elStage.textContent = `${state.stageIdx + 1}/${TOTAL_STAGES}`;
       const rem = state.stage ? state.stage.items.filter(i => !i.collected).length : 0;
       elLeft.textContent = rem;
       elLives.textContent = state.lives > 0 ? '❤️'.repeat(Math.min(state.lives, 5)) : '💔';
       elLives.setAttribute('aria-label', `남은 하트 ${Math.min(state.lives, 5)}개`);
-      elBest.textContent = `BEST ${state.bestScore.toLocaleString()}`;
+      elBest.textContent = `BEST ${bestTxt}`;
       const ch = CHARACTERS[state.charId];
       elPassiveLabel.textContent = state.shield > 0 ? '🐤 방어 ON' : (state.feverTimer > 0 ? '✨ FEVER!' : ch.gaugeName);
       elPassiveFill.style.width = `${Math.max(0, Math.min(100, state.feverTimer > 0 ? (state.feverTimer / 5.5) * 100 : (state.shield > 0 ? 100 : state.gauge)))}%`;
@@ -2665,6 +3142,7 @@
       state.mode = 'playing';
 
       document.body.classList.remove('cover-mode');
+      setFancyModal(false);
       setModalUi(false);
       overlayCover.classList.add('hidden');
       overlayStart.classList.add('hidden');
@@ -2809,7 +3287,9 @@
       AudioSys.stopBgm();
       state.mode = 'ranking';
       document.body.classList.remove('cover-mode');
+      setFancyModal(true);
       setModalUi(true);
+      updateHud();
       overlayCover.classList.add('hidden');
       overlayStart.classList.add('hidden');
       overlayResult.classList.add('hidden');
@@ -2825,7 +3305,34 @@
         const td = document.createElement('td');
         td.colSpan = 4;
         td.className = 'rank-empty-cell';
-        td.textContent = '아직 기록된 점수가 없어요. 첫 도장깨기 주인공이 되어보세요! 🍒';
+
+        const box = document.createElement('div');
+        box.className = 'rank-empty-box';
+        const row = document.createElement('div');
+        row.className = 'rank-empty-row';
+
+        const spr = document.createElement('div');
+        spr.className = 'rank-empty-sprite';
+        const img = document.createElement('img');
+        img.src = SPRITES_DATA[CHARACTERS.tangyeou.clear || CHARACTERS.tangyeou.front];
+        img.alt = '탕여우';
+        spr.appendChild(img);
+
+        const msg = document.createElement('div');
+        msg.className = 'rank-empty-msg';
+        msg.appendChild(document.createTextNode('아직 기록된 점수가 없어요.'));
+        msg.appendChild(document.createElement('br'));
+        msg.appendChild(document.createTextNode('첫 소탕작전 주인공이 되어보세요! 🍒'));
+
+        row.appendChild(spr);
+        row.appendChild(msg);
+        box.appendChild(row);
+
+        const div = document.createElement('div');
+        div.className = 'rank-empty-divider';
+        box.appendChild(div);
+
+        td.appendChild(box);
         tr.appendChild(td);
         rankTableBody.appendChild(tr);
       } else {
@@ -2911,6 +3418,7 @@
       }
       state.mode = 'info';
       document.body.classList.remove('cover-mode');
+      setFancyModal(false);
       setModalUi(true);
       overlayCover.classList.add('hidden');
       overlayStart.classList.add('hidden');
@@ -2927,10 +3435,12 @@
       } else if (state.infoReturnTo === 'charSelect') {
         showCharSelect();
       } else if (state.infoReturnTo === 'result') {
+        setFancyModal(false);
         setModalUi(true);
         state.mode = state.lastEndKind === 'victory' ? 'victory' : 'gameOver';
         overlayResult.classList.remove('hidden');
       } else if (state.infoReturnTo === 'pause') {
+        setFancyModal(false);
         setModalUi(false);
         state.mode = 'paused';
         overlayPause.classList.remove('hidden');
@@ -2942,6 +3452,7 @@
     function showCover() {
       AudioSys.stopBgm();
       state.mode = 'title';
+      setFancyModal(false);
       setModalUi(false);
       document.body.classList.add('cover-mode');
       overlayResult.classList.add('hidden');
@@ -2956,7 +3467,8 @@
     function showCharSelect() {
       AudioSys.stopBgm();
       state.mode = 'title';
-      setModalUi(false);
+      setFancyModal(true);
+      setModalUi(true);
       document.body.classList.remove('cover-mode');
       overlayCover.classList.add('hidden');
       overlayResult.classList.add('hidden');
@@ -4661,10 +5173,6 @@
       AudioSys.ensure();
       showRanking({ fromRunEnd: false, highlightId: state.lastRecordedId });
     });
-    document.getElementById('btnStartInfo').addEventListener('click', () => {
-      AudioSys.ensure();
-      showInfo('charSelect');
-    });
     document.getElementById('btnResultInfo').addEventListener('click', () => {
       AudioSys.ensure();
       showInfo('result');
@@ -4762,19 +5270,18 @@
     document.getElementById('btnRestart').addEventListener('click', showCover);
     const syncSoundBtns = () => {
       const icon = AudioSys.muted ? '🔇' : '🔊';
-      document.getElementById('btnSound').textContent = icon;
-      const cs = document.getElementById('btnCoverSound');
-      if (cs) cs.textContent = icon;
+      ['btnSound', 'btnCoverSound', 'btnStartSound', 'btnRankSound'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = icon;
+      });
     };
-    document.getElementById('btnSound').addEventListener('click', () => {
-      AudioSys.ensure();
-      AudioSys.muted = !AudioSys.muted;
-      syncSoundBtns();
-    });
-    document.getElementById('btnCoverSound').addEventListener('click', () => {
-      AudioSys.ensure();
-      AudioSys.muted = !AudioSys.muted;
-      syncSoundBtns();
+    ['btnSound', 'btnCoverSound', 'btnStartSound', 'btnRankSound'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', () => {
+        AudioSys.ensure();
+        AudioSys.muted = !AudioSys.muted;
+        syncSoundBtns();
+      });
     });
 
     // Clear stuck keys when tab loses visibility
