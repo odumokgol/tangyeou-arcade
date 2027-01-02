@@ -651,7 +651,7 @@
       to { transform: scale(1.022); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .cover-art, .cover-start-btn, .cover-spark { animation: none !important; }
+      .cover-art, .cover-spark { animation: none !important; }
     }
 
     .cover-scrim-top {
@@ -762,96 +762,14 @@
       letter-spacing: 0.01em;
     }
 
-    .cover-bottom {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 316px;
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      margin-top: 0;
-    }
-    .cover-start-btn {
-      width: 100%;
-      min-height: 52px;
-      border: 2.5px solid #fff6eb;
-      border-radius: 17px;
-      background: linear-gradient(180deg, #ff9fbe 0%, #ef5f8a 100%);
-      color: #fffdf9;
-      font-size: 18px;
-      font-weight: 900;
-      letter-spacing: -0.01em;
-      text-shadow: 0 1px 2px rgba(108, 20, 46, 0.55);
-      box-shadow: 0 5px 0 #992a4e, 0 10px 24px rgba(0, 0, 0, 0.36);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      line-height: 1.1;
-      animation: coverPulse 2.4s ease-in-out infinite;
-    }
-    .cover-start-btn small {
-      font-size: 9.5px;
-      font-weight: 900;
-      letter-spacing: 0.14em;
-      opacity: 0.94;
-    }
-    .cover-start-btn:active {
-      transform: translateY(4px);
-      box-shadow: 0 1px 0 #992a4e;
-      animation: none;
-    }
-    @keyframes coverPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.024); }
-    }
-
-    .cover-sub-btns {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      width: 100%;
-    }
-    .cover-mini-btn {
-      min-height: 40px;
-      padding: 7px 6px;
-      border-radius: 12px;
-      border: 1.5px solid rgba(255, 218, 178, 0.55);
-      background: rgba(58, 34, 28, 0.84);
-      color: #fff4e4;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      white-space: nowrap;
-    }
-    .cover-mini-btn:active { transform: scale(0.95); }
-
-    #overlayCover .ig-pill-link {
-      background: linear-gradient(135deg, rgba(240, 148, 51, 0.34), rgba(220, 39, 67, 0.36), rgba(188, 24, 136, 0.32));
-      border: 1.5px solid rgba(255, 178, 204, 0.72);
-      color: #fff6eb;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
-    }
-    #overlayCover .info-pill-btn {
-      background: rgba(58, 34, 28, 0.82);
-      border: 1.5px solid rgba(255, 218, 178, 0.48);
-      color: #f9e8d2;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
-    }
-
     .cover-credit {
       font-size: 10.5px;
       font-weight: 700;
+      line-height: 1;
       color: rgba(255, 236, 214, 0.88);
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
       letter-spacing: 0.03em;
+      white-space: nowrap;
     }
 
     .cover-spark {
@@ -1256,9 +1174,9 @@
     }
 
     .overlay.arcade-scene {
-      justify-content: flex-start;
-      padding: 14px 14px 18px;
-      gap: 10px;
+      justify-content: space-between;
+      padding: 12px 14px 14px;
+      gap: 8px;
       background-color: #161830;
       background-image:
         radial-gradient(circle at 50% 24%, rgba(62, 54, 128, 0.45) 0%, rgba(20, 22, 46, 0.84) 55%, rgba(12, 14, 30, 0.96) 100%),
@@ -1687,8 +1605,137 @@
       #overlayRanking .rank-table-wrap { max-height: 460px; }
     }
 
+    /* v1.18 Unified 3-Screen Bottom Navigation Dock */
+    .unified-dock {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 344px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      margin: 0 auto;
+    }
+    #overlayCover .unified-dock {
+      padding: 0 14px;
+      max-width: 372px;
+    }
+    .unified-dock .jelly-btn {
+      max-width: 280px;
+      min-height: 52px;
+    }
+    .nav-dock-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      width: 100%;
+    }
+    .nav-tab-btn {
+      min-height: 40px;
+      padding: 6px 4px;
+      border-radius: 99px;
+      border: 1.5px solid rgba(152, 164, 218, 0.4);
+      background: linear-gradient(180deg, #2d325b 0%, #222647 100%);
+      color: #e8efff;
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.26);
+      touch-action: manipulation;
+    }
+    .nav-tab-btn:active { transform: scale(0.95); }
+    .nav-tab-btn.is-active {
+      border: 2px solid transparent;
+      background:
+        linear-gradient(180deg, #1b3850, #16293d) padding-box,
+        linear-gradient(90deg, #ffd466 0%, #6ce8f5 100%) border-box;
+      color: #fff6e6;
+      box-shadow: 0 0 12px rgba(96, 224, 245, 0.24), 0 3px 10px rgba(0, 0, 0, 0.3);
+      cursor: default;
+    }
+    #overlayCover .nav-tab-btn {
+      border-color: rgba(255, 218, 178, 0.46);
+      background: rgba(58, 34, 28, 0.86);
+      color: #fff4e4;
+    }
+    #overlayCover .nav-tab-btn.is-active {
+      border: 2px solid transparent;
+      background:
+        linear-gradient(180deg, #4b2d26, #351f1b) padding-box,
+        linear-gradient(90deg, #ffd466 0%, #ff9fbe 100%) border-box;
+      color: #fff8ea;
+      box-shadow: 0 0 12px rgba(255, 212, 102, 0.28), 0 3px 10px rgba(0, 0, 0, 0.32);
+    }
+
+    .dock-meta-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+    .dock-meta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 6px 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+      touch-action: manipulation;
+    }
+    .dock-meta-btn:active { transform: scale(0.95); }
+    .dock-meta-btn.is-ig {
+      background: linear-gradient(135deg, rgba(240, 148, 51, 0.28), rgba(220, 39, 67, 0.3), rgba(188, 24, 136, 0.26));
+      border: 1.5px solid rgba(255, 168, 200, 0.65);
+      color: #fff6eb;
+    }
+    .dock-meta-btn.is-info {
+      background: rgba(24, 30, 56, 0.88);
+      border: 1.5px solid rgba(152, 168, 218, 0.42);
+      color: #eef3ff;
+    }
+    #overlayCover .dock-meta-btn.is-info {
+      background: rgba(58, 34, 28, 0.84);
+      border-color: rgba(255, 218, 178, 0.48);
+      color: #f9e8d2;
+    }
+
+    .dock-credit-slot {
+      height: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    #overlayRanking .rank-table-wrap {
+      max-height: clamp(300px, 51dvh, 430px);
+    }
+
+    @media (min-width: 680px) {
+      .unified-dock { max-width: 440px; }
+      #overlayCover .unified-dock { max-width: 468px; }
+      #overlayRanking .rank-table-wrap { max-height: 460px; }
+    }
+
     .scene-sound-btn:focus-visible, .jelly-btn:focus-visible,
-    .pill-dark-btn:focus-visible, .pill-home-btn:focus-visible {
+    .pill-dark-btn:focus-visible, .pill-home-btn:focus-visible,
+    .nav-tab-btn:focus-visible, .dock-meta-btn:focus-visible {
       outline: 2px solid var(--cyan);
       outline-offset: 2px;
     }
@@ -1778,20 +1825,20 @@
           <img id="coverArtImg" class="cover-art" src="./cover.webp?v=1.15" alt="탕여우의 팬트리 소탕작전! 끼여우 · 탕여우 · 뚱따의 10단계 대모험 표지 일러스트" />
         </div>
 
-        <div class="cover-bottom">
-          <button id="btnCoverStart" class="cover-start-btn" type="button">
-            <span>게임 시작하기</span>
-            <small>PRESS START</small>
-          </button>
-          <div class="cover-sub-btns">
-            <button id="btnCoverChars" class="cover-mini-btn" type="button">👥 캐릭터</button>
-            <button id="btnCoverRank" class="cover-mini-btn" type="button">🏆 순위표</button>
+        <div class="unified-dock">
+          <button id="btnCoverStart" class="jelly-btn" type="button">소탕작전 시작! 🍒</button>
+          <nav class="nav-dock-row" aria-label="주요 메뉴">
+            <button id="btnCoverNavHome" class="nav-tab-btn is-active" type="button" aria-current="page">🏠 처음으로</button>
+            <button id="btnCoverChars" class="nav-tab-btn" type="button">👥 캐릭터</button>
+            <button id="btnCoverRank" class="nav-tab-btn" type="button">🏆 순위표</button>
+          </nav>
+          <div class="dock-meta-row">
+            <a id="linkCoverInstagram" class="dock-meta-btn is-ig" href="https://www.instagram.com/kkittungtang/" target="_blank" rel="noopener noreferrer" aria-label="끼뚱탕 공식 인스타그램 @kkittungtang 새 창 열기">📸 @kkittungtang</a>
+            <button id="btnCoverInfo" class="dock-meta-btn is-info" type="button">ℹ️ 개발자 정보</button>
           </div>
-          <div class="cover-meta-row">
-            <a id="linkCoverInstagram" class="ig-pill-link" href="https://www.instagram.com/kkittungtang/" target="_blank" rel="noopener noreferrer" aria-label="끼뚱탕 공식 인스타그램 @kkittungtang 새 창 열기">📸 @kkittungtang</a>
-            <button id="btnCoverInfo" class="info-pill-btn" type="button">ℹ️ 개발자 정보</button>
+          <div class="dock-credit-slot">
+            <span class="cover-credit">@kkittungtang · KKITTUNGTANG STUDIO · v1.18</span>
           </div>
-          <span class="cover-credit">@kkittungtang · KKITTUNGTANG STUDIO · v1.17</span>
         </div>
       </section>
 
@@ -1811,7 +1858,7 @@
         <div class="scene-body">
           <h2 id="titleHeading" class="scene-title-3d">함께 갈 여우를<br />골라주세요!</h2>
           <p class="game-subtitle">
-            사다리 타고 체리·포도·호빵을 모아 팬트리<br />10단계를 정복하세요! 🍒
+            사다리 타고 체리·포도·호빵을 모아<br />팬트리 10단계를 정복하세요! 🍒
           </p>
 
           <div class="char-grid" id="charGrid" role="radiogroup" aria-label="캐릭터 선택">
@@ -1840,13 +1887,20 @@
               </div>
             </button>
           </div>
+        </div>
 
+        <div class="unified-dock">
           <button id="btnStart" class="jelly-btn" type="button">소탕작전 시작! 🍒</button>
-
-          <div class="scene-sub-row">
-            <button id="btnStartRank" class="pill-dark-btn" type="button">🏆 순위표</button>
-            <button id="btnBackCover" class="pill-home-btn" type="button">🏠 처음으로</button>
+          <nav class="nav-dock-row" aria-label="주요 메뉴">
+            <button id="btnBackCover" class="nav-tab-btn" type="button">🏠 처음으로</button>
+            <button id="btnStartNavChar" class="nav-tab-btn is-active" type="button" aria-current="page">👥 캐릭터</button>
+            <button id="btnStartRank" class="nav-tab-btn" type="button">🏆 순위표</button>
+          </nav>
+          <div class="dock-meta-row">
+            <a class="dock-meta-btn is-ig" href="https://www.instagram.com/kkittungtang/" target="_blank" rel="noopener noreferrer" aria-label="끼뚱탕 공식 인스타그램 @kkittungtang 새 창 열기">📸 @kkittungtang</a>
+            <button id="btnStartInfo" class="dock-meta-btn is-info" type="button">ℹ️ 개발자 정보</button>
           </div>
+          <div class="dock-credit-slot" aria-hidden="true"></div>
         </div>
       </section>
 
@@ -1927,16 +1981,20 @@
             </div>
             <div id="rankMySummary" class="comic-quote" style="width:100%; font-size:11.5px; display:none;"></div>
           </div>
+        </div>
 
+        <div class="unified-dock">
           <button id="btnRankNewGame" class="jelly-btn" type="button">소탕작전 시작! 🍒</button>
-          <div class="scene-sub-row">
-            <button id="btnRankPickChar" class="pill-dark-btn" type="button">👥 캐릭터 바꿔서 시작</button>
-            <button id="btnRankHome" class="pill-home-btn" type="button">🏠 처음으로</button>
+          <nav class="nav-dock-row" aria-label="주요 메뉴">
+            <button id="btnRankHome" class="nav-tab-btn" type="button">🏠 처음으로</button>
+            <button id="btnRankPickChar" class="nav-tab-btn" type="button">👥 캐릭터</button>
+            <button id="btnRankNavRank" class="nav-tab-btn is-active" type="button" aria-current="page">🏆 순위표</button>
+          </nav>
+          <div class="dock-meta-row">
+            <a class="dock-meta-btn is-ig" href="https://www.instagram.com/kkittungtang/" target="_blank" rel="noopener noreferrer" aria-label="끼뚱탕 공식 인스타그램 @kkittungtang 새 창 열기">📸 @kkittungtang</a>
+            <button id="btnRankInfo" class="dock-meta-btn is-info" type="button">ℹ️ 개발자 정보</button>
           </div>
-          <div class="scene-footer-pills">
-            <a class="ig-btn" href="https://www.instagram.com/kkittungtang/" target="_blank" rel="noopener noreferrer">📸 인스타 @kkittungtang</a>
-            <button id="btnRankInfo" class="info-link-btn" type="button">ℹ️ 개발자 정보</button>
-          </div>
+          <div class="dock-credit-slot" aria-hidden="true"></div>
         </div>
       </section>
 
@@ -1956,7 +2014,7 @@
           <dl class="info-dl">
             <div><dt>개발 · 제작</dt><dd>끼뚱탕 스튜디오 (KKITTUNGTANG STUDIO)</dd></div>
             <div><dt>오리지널 IP</dt><dd>끼뚱탕 — 끼여우 · 뚱따 · 탕여우</dd></div>
-            <div><dt>게임 버전</dt><dd>탕여우의 팬트리 소탕작전! v1.17 (10단계 · HTML5 Canvas · Web Audio)</dd></div>
+            <div><dt>게임 버전</dt><dd>탕여우의 팬트리 소탕작전! v1.18 (10단계 · HTML5 Canvas · Web Audio)</dd></div>
             <div><dt>공식 인스타</dt><dd>@kkittungtang</dd></div>
           </dl>
           <a class="ig-btn" style="width:100%; min-height:46px; font-size:13px;" href="https://www.instagram.com/kkittungtang/" target="_blank" rel="noopener noreferrer">
@@ -5107,6 +5165,10 @@
     document.getElementById('btnStartRank').addEventListener('click', () => {
       AudioSys.ensure();
       showRanking({ fromRunEnd: false, highlightId: state.lastRecordedId });
+    });
+    document.getElementById('btnStartInfo').addEventListener('click', () => {
+      AudioSys.ensure();
+      showInfo('charSelect');
     });
     document.getElementById('btnResultInfo').addEventListener('click', () => {
       AudioSys.ensure();
